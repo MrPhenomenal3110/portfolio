@@ -1,0 +1,102 @@
+import {
+  HeadContent,
+  Scripts,
+  createRootRoute,
+  Link,
+} from '@tanstack/react-router'
+import {
+  Toast,
+  ToastDescription,
+  ToastRegion,
+  ToastTitle,
+} from '@ui-sdk/react/toast'
+import { AgentBridge } from '#/components/AgentBridge'
+import { CursorFollower } from '#/components/CursorFollower'
+import { Footer } from '#/components/Footer'
+import { Header } from '#/components/Header'
+import { site } from '#/lib/site'
+import { jsonLd, person } from '#/lib/structured-data'
+
+import appCss from '../styles.css?url'
+
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('theme');var m=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.classList.add(m);r.style.colorScheme=m;}catch(e){}})();`
+
+export const Route = createRootRoute({
+  head: () => ({
+    meta: [
+      { charSet: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { name: 'theme-color', content: '#111110' },
+      { title: `${site.name} · ${site.role}` },
+      { name: 'description', content: site.tagline },
+      { property: 'og:title', content: `${site.name} · ${site.role}` },
+      { property: 'og:description', content: site.tagline },
+    ],
+    links: [
+      { rel: 'stylesheet', href: appCss },
+      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+      { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      { rel: 'manifest', href: '/manifest.json' },
+      {
+        rel: 'alternate',
+        type: 'text/plain',
+        href: '/llms.txt',
+        title: 'llms.txt',
+      },
+    ],
+    scripts: [jsonLd(person)],
+  }),
+  shellComponent: RootDocument,
+  notFoundComponent: NotFound,
+})
+
+function RootDocument({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <HeadContent />
+      </head>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-lime focus:px-4 focus:py-2 focus:text-[#111110]"
+        >
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <ToastRegion>
+          {() => (
+            <Toast>
+              <ToastTitle />
+              <ToastDescription />
+            </Toast>
+          )}
+        </ToastRegion>
+        <AgentBridge />
+        <CursorFollower />
+        <Scripts />
+      </body>
+    </html>
+  )
+}
+
+function NotFound() {
+  return (
+    <section className="wrap py-32">
+      <p className="kicker">404</p>
+      <h1 className="display mt-4 text-[clamp(3rem,10vw,8rem)]">
+        Nothing <span className="serif-accent text-accent">here</span>.
+      </h1>
+      <Link
+        to="/"
+        className="link-underline mt-8 inline-block font-mono text-sm"
+      >
+        ← Back home
+      </Link>
+    </section>
+  )
+}
