@@ -7,9 +7,13 @@ import { WorkMap } from '#/components/WorkMap'
 import { SignalPreview } from '#/components/SignalPreview'
 import { listWork, listWriting } from '#/lib/content'
 import type { CompanyId } from '#/lib/site'
+import { seo } from '#/lib/seo'
 import { companies, site } from '#/lib/site'
 
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute('/')({
+  head: () => seo({ description: site.tagline, path: '/' }),
+  component: Home,
+})
 
 const aistudioWins = [
   {

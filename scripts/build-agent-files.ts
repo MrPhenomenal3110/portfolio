@@ -14,8 +14,8 @@ const root = join(import.meta.dirname, '..')
 const contentDir = join(root, 'src/content')
 const publicDir = join(root, 'public')
 
-// Absolute URLs need the deployed domain; without SITE_URL, links stay relative and no sitemap is written.
-const siteUrl = (process.env.SITE_URL ?? '').replace(/\/$/, '')
+// SITE_URL overrides the canonical domain, for example on a preview deployment.
+const siteUrl = (process.env.SITE_URL ?? site.url).replace(/\/$/, '')
 const url = (path: string) => `${siteUrl}${path}`
 
 type Entry = {
@@ -148,6 +148,17 @@ const llms = [
   '',
   bio.join(' '),
   '',
+  '## Key facts',
+  '',
+  `- Name: ${site.name}`,
+  `- Role: ${site.role} at ${companies.aistudio.name} (${companies.aistudio.url}), engineering hire #3, since June 2025`,
+  `- Known for: Signal, a GTM outreach engine that took sales reps from ~12 to ~115 accounts reached a month, running at 5+ PE portfolio companies; Signal for Deals, thesis-led deal origination for a PE firm; a GTM factory producing personalised demos and videos in 3–4 hours`,
+  `- Focus: embedding AI into existing workflows (CRM, inbox, WhatsApp), GTM engineering, MCP servers, voice agents`,
+  `- Website: ${siteUrl}`,
+  `- LinkedIn: ${site.links.linkedin}`,
+  `- GitHub: ${site.links.github}`,
+  `- Contact: ${site.email}`,
+  '',
   'Client names are withheld in case studies; everything else is as it happened. Each page below has a clean Markdown version.',
   '',
   '## About',
@@ -184,12 +195,32 @@ const full = [
   ...writing.flatMap((w) => [writingMarkdown(w), '---', '']),
 ].join('\n')
 
+const aiCrawlers = [
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'anthropic-ai',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Google-Extended',
+  'Applebot-Extended',
+  'CCBot',
+  'Meta-ExternalAgent',
+  'Bytespider',
+  'cohere-ai',
+  'DuckAssistBot',
+]
+
 const robots = [
   'User-agent: *',
   'Allow: /',
   '',
-  '# Agents: start at /llms.txt for a Markdown index of this site.',
-  ...(siteUrl ? [`Sitemap: ${url('/sitemap.xml')}`] : []),
+  '# AI crawlers are welcome. Start at /llms.txt for a Markdown index of this site.',
+  ...aiCrawlers.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', '']),
+  `Sitemap: ${url('/sitemap.xml')}`,
   '',
 ].join('\n')
 
@@ -207,22 +238,67 @@ writeFileSync(join(publicDir, 'llms.txt'), llms)
 writeFileSync(join(publicDir, 'llms-full.txt'), full)
 writeFileSync(join(publicDir, 'robots.txt'), robots)
 
-if (siteUrl) {
-  const pages = ['/', '/work', '/writing', '/about']
-    .concat(work.map((w) => `/work/${w.slug}`))
-    .concat(writing.map((w) => `/writing/${w.slug}`))
-  const sitemap = [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...pages.map((p) => `  <url><loc>${url(p)}</loc></url>`),
-    '</urlset>',
-    '',
-  ].join('\n')
-  writeFileSync(join(publicDir, 'sitemap.xml'), sitemap)
-} else {
-  rmSync(join(publicDir, 'sitemap.xml'), { force: true })
-}
+const latestPost = writing[0]?.meta.date as string | undefined
+const sitemapEntries: Array<{
+  path: string
+  lastmod?: string
+  priority: string
+}> = [
+  { path: '/', lastmod: latestPost, priority: '1.0' },
+  { path: '/about', priority: '0.9' },
+  { path: '/work', priority: '0.9' },
+  { path: '/writing', lastmod: latestPost, priority: '0.8' },
+  ...work.map((w) => ({ path: `/work/${w.slug}`, priority: '0.8' })),
+  ...writing.map((w) => ({
+    path: `/writing/${w.slug}`,
+    lastmod: String(w.meta.date),
+    priority: '0.7',
+  })),
+]
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...sitemapEntries.map(
+    (e) =>
+      `  <url><loc>${url(e.path)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}<priority>${e.priority}</priority></url>`,
+  ),
+  '</urlset>',
+  '',
+].join('\n')
+writeFileSync(join(publicDir, 'sitemap.xml'), sitemap)
+
+const xml = (text: string) =>
+  text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+const rss = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+  '  <channel>',
+  `    <title>${xml(site.name)} · Writing</title>`,
+  `    <link>${url('/writing')}</link>`,
+  `    <atom:link href="${url('/rss.xml')}" rel="self" type="application/rss+xml" />`,
+  `    <description>${xml('Essays, opinions and notes on building AI that gets adopted.')}</description>`,
+  '    <language>en</language>',
+  ...writing.map((w) =>
+    [
+      '    <item>',
+      `      <title>${xml(w.meta.title)}</title>`,
+      `      <link>${url(`/writing/${w.slug}`)}</link>`,
+      `      <guid isPermaLink="true">${url(`/writing/${w.slug}`)}</guid>`,
+      `      <pubDate>${new Date(`${w.meta.date}T00:00:00Z`).toUTCString()}</pubDate>`,
+      `      <description>${xml(w.meta.summary)}</description>`,
+      '    </item>',
+    ].join('\n'),
+  ),
+  '  </channel>',
+  '</rss>',
+  '',
+].join('\n')
+writeFileSync(join(publicDir, 'rss.xml'), rss)
 
 console.log(
-  `agent files: ${work.length} case studies, ${writing.length} posts${siteUrl ? `, sitemap for ${siteUrl}` : ', no SITE_URL so no sitemap'}`,
+  `agent files: ${work.length} case studies, ${writing.length} posts, sitemap and RSS for ${siteUrl}`,
 )

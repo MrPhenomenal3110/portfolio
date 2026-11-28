@@ -13,16 +13,30 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@ui-sdk/react/tooltip'
 import { ArrowUpRight } from 'lucide-react'
 import { CopyEmail } from '#/components/CopyEmail'
 import type { CompanyId } from '#/lib/site'
-import { certifications, experience, skills } from '#/lib/profile'
+import { bio, certifications, experience, skills } from '#/lib/profile'
+import { seo } from '#/lib/seo'
+import { jsonLd, profilePage } from '#/lib/structured-data'
 import { formatMonth } from '#/lib/content'
 import { AnthropicIcon } from '#/components/AnthropicIcon'
 import { companies, site } from '#/lib/site'
 
 export const Route = createFileRoute('/about')({
-  head: () => ({
-    meta: [{ title: `About · ${site.name}` }],
-    links: [{ rel: 'alternate', type: 'text/markdown', href: '/about.md' }],
-  }),
+  head: () => {
+    const base = seo({
+      title: 'About',
+      description: `${bio[0]} ${bio[1]}`,
+      path: '/about',
+      type: 'profile',
+    })
+    return {
+      ...base,
+      links: [
+        ...base.links,
+        { rel: 'alternate', type: 'text/markdown', href: '/about.md' },
+      ],
+      scripts: [jsonLd(profilePage())],
+    }
+  },
   component: About,
 })
 

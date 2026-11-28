@@ -1,10 +1,26 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { WorkCard } from '#/components/cards'
 import { listWork } from '#/lib/content'
-import { site } from '#/lib/site'
+import { seo } from '#/lib/seo'
+import { breadcrumbs, jsonLd } from '#/lib/structured-data'
 
 export const Route = createFileRoute('/work/')({
-  head: () => ({ meta: [{ title: `Work · ${site.name}` }] }),
+  head: () => ({
+    ...seo({
+      title: 'Work',
+      description:
+        'Case studies by Prem Shah: production AI systems for GTM, private equity deal origination, voice agents and developer tooling.',
+      path: '/work',
+    }),
+    scripts: [
+      jsonLd(
+        breadcrumbs([
+          { name: 'Home', path: '/' },
+          { name: 'Work', path: '/work' },
+        ]),
+      ),
+    ],
+  }),
   component: WorkIndex,
 })
 

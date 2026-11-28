@@ -3,8 +3,8 @@ import { ArrowLeft } from 'lucide-react'
 import { CaseLink } from '#/components/CaseStudyPreview'
 import { WritingRow } from '#/components/cards'
 import { getWork, listWork, relatedWriting } from '#/lib/content'
-import { site } from '#/lib/site'
-import { jsonLd } from '#/lib/structured-data'
+import { absolute, ogImage, seo } from '#/lib/seo'
+import { authorRef, breadcrumbs, jsonLd } from '#/lib/structured-data'
 
 export const Route = createFileRoute('/work/$slug')({
   loader: ({ params }) => {
@@ -12,31 +12,44 @@ export const Route = createFileRoute('/work/$slug')({
     if (!meta) throw notFound()
     return meta
   },
-  head: ({ loaderData }) =>
-    loaderData
-      ? {
-          meta: [
-            { title: `${loaderData.title} · ${site.name}` },
-            { name: 'description', content: loaderData.summary },
-          ],
-          links: [
-            {
-              rel: 'alternate',
-              type: 'text/markdown',
-              href: `/work/${loaderData.slug}.md`,
-            },
-          ],
-          scripts: [
-            jsonLd({
-              '@type': 'CreativeWork',
-              name: loaderData.title,
-              description: loaderData.summary,
-              creator: { '@type': 'Person', name: site.name },
-              keywords: loaderData.stack.join(', '),
-            }),
-          ],
-        }
-      : {},
+  head: ({ loaderData }) => {
+    if (!loaderData) return {}
+    const path = `/work/${loaderData.slug}`
+    const base = seo({
+      title: loaderData.title,
+      description: loaderData.summary,
+      path,
+      type: 'article',
+    })
+    return {
+      ...base,
+      links: [
+        ...base.links,
+        { rel: 'alternate', type: 'text/markdown', href: `${path}.md` },
+      ],
+      scripts: [
+        jsonLd({
+          '@type': 'CreativeWork',
+          name: loaderData.title,
+          headline: loaderData.title,
+          description: loaderData.summary,
+          url: absolute(path),
+          image: ogImage,
+          creator: authorRef,
+          author: authorRef,
+          keywords: loaderData.stack.join(', '),
+          genre: 'Case study',
+        }),
+        jsonLd(
+          breadcrumbs([
+            { name: 'Home', path: '/' },
+            { name: 'Work', path: '/work' },
+            { name: loaderData.title, path },
+          ]),
+        ),
+      ],
+    }
+  },
   component: CaseStudy,
 })
 

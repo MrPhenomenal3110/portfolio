@@ -4,10 +4,38 @@ import { WritingRow } from '#/components/cards'
 import { WritingFilter } from '#/components/WritingFilter'
 import type { WritingKind } from '#/lib/content'
 import { kindLabel, listWriting } from '#/lib/content'
-import { site } from '#/lib/site'
+import { seo } from '#/lib/seo'
+import { breadcrumbs, jsonLd } from '#/lib/structured-data'
 
 export const Route = createFileRoute('/writing/')({
-  head: () => ({ meta: [{ title: `Writing · ${site.name}` }] }),
+  head: () => {
+    const base = seo({
+      title: 'Writing',
+      description:
+        'Essays, opinions and notes by Prem Shah on building AI that gets adopted: forward deployed engineering, GTM automation, MCP and voice agents.',
+      path: '/writing',
+    })
+    return {
+      ...base,
+      links: [
+        ...base.links,
+        {
+          rel: 'alternate',
+          type: 'application/rss+xml',
+          title: 'Prem Shah · Writing',
+          href: '/rss.xml',
+        },
+      ],
+      scripts: [
+        jsonLd(
+          breadcrumbs([
+            { name: 'Home', path: '/' },
+            { name: 'Writing', path: '/writing' },
+          ]),
+        ),
+      ],
+    }
+  },
   component: WritingIndex,
 })
 

@@ -15,8 +15,7 @@ import { CursorFollower } from '#/components/CursorFollower'
 import { Footer } from '#/components/Footer'
 import { Header } from '#/components/Header'
 import { RouteProgress } from '#/components/RouteProgress'
-import { site } from '#/lib/site'
-import { jsonLd, person } from '#/lib/structured-data'
+import { jsonLd, person, website } from '#/lib/structured-data'
 
 import appCss from '../styles.css?url'
 
@@ -28,10 +27,6 @@ export const Route = createRootRoute({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { name: 'theme-color', content: '#111110' },
-      { title: `${site.name} · ${site.role}` },
-      { name: 'description', content: site.tagline },
-      { property: 'og:title', content: `${site.name} · ${site.role}` },
-      { property: 'og:description', content: site.tagline },
     ],
     links: [
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
@@ -56,7 +51,7 @@ export const Route = createRootRoute({
         title: 'llms.txt',
       },
     ],
-    scripts: [jsonLd(person)],
+    scripts: [jsonLd({ '@graph': [person, website] })],
   }),
   shellComponent: RootDocument,
   notFoundComponent: NotFound,

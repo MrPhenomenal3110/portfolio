@@ -2,8 +2,8 @@ import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
 import { CaseLink } from '#/components/CaseStudyPreview'
 import { formatDate, getWriting, kindLabel, listWriting } from '#/lib/content'
-import { site } from '#/lib/site'
-import { jsonLd } from '#/lib/structured-data'
+import { absolute, ogImage, seo } from '#/lib/seo'
+import { authorRef, breadcrumbs, jsonLd } from '#/lib/structured-data'
 
 export const Route = createFileRoute('/writing/$slug')({
   loader: ({ params }) => {
@@ -11,33 +11,48 @@ export const Route = createFileRoute('/writing/$slug')({
     if (!meta) throw notFound()
     return meta
   },
-  head: ({ loaderData }) =>
-    loaderData
-      ? {
-          meta: [
-            { title: `${loaderData.title} · ${site.name}` },
-            { name: 'description', content: loaderData.summary },
-            { property: 'og:type', content: 'article' },
-          ],
-          links: [
-            {
-              rel: 'alternate',
-              type: 'text/markdown',
-              href: `/writing/${loaderData.slug}.md`,
-            },
-          ],
-          scripts: [
-            jsonLd({
-              '@type': 'BlogPosting',
-              headline: loaderData.title,
-              description: loaderData.summary,
-              datePublished: loaderData.date,
-              author: { '@type': 'Person', name: site.name },
-              keywords: loaderData.tags.join(', '),
-            }),
-          ],
-        }
-      : {},
+  head: ({ loaderData }) => {
+    if (!loaderData) return {}
+    const path = `/writing/${loaderData.slug}`
+    const base = seo({
+      title: loaderData.title,
+      description: loaderData.summary,
+      path,
+      type: 'article',
+      publishedTime: loaderData.date,
+    })
+    return {
+      ...base,
+      links: [
+        ...base.links,
+        { rel: 'alternate', type: 'text/markdown', href: `${path}.md` },
+      ],
+      scripts: [
+        jsonLd({
+          '@type': 'BlogPosting',
+          headline: loaderData.title,
+          description: loaderData.summary,
+          url: absolute(path),
+          mainEntityOfPage: absolute(path),
+          image: ogImage,
+          datePublished: loaderData.date,
+          dateModified: loaderData.date,
+          author: authorRef,
+          publisher: authorRef,
+          keywords: loaderData.tags.join(', '),
+          articleSection: loaderData.kind,
+          inLanguage: 'en',
+        }),
+        jsonLd(
+          breadcrumbs([
+            { name: 'Home', path: '/' },
+            { name: 'Writing', path: '/writing' },
+            { name: loaderData.title, path },
+          ]),
+        ),
+      ],
+    }
+  },
   component: Post,
 })
 

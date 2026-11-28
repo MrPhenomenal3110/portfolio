@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-# Agents: start at /llms.txt for a Markdown index of this site.

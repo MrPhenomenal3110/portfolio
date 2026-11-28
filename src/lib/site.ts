@@ -1,5 +1,6 @@
 export const site = {
   name: 'Prem Shah',
+  url: 'https://www.premshah.in',
   role: 'Forward Deployed Engineer',
   tagline:
     'Forward deployed engineer. I build AI tools that fit the way teams already work, so they get adopted fast.',
