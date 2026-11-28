@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { Button } from '@ui-sdk/react/button'
-import { ArrowRight, ArrowUpRight, Radio } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Marquee, WorkCard, WritingRow } from '#/components/cards'
 import { CaseStudyPreview } from '#/components/CaseStudyPreview'
 import { WorkMap } from '#/components/WorkMap'
@@ -9,17 +9,7 @@ import { listWork, listWriting } from '#/lib/content'
 import type { CompanyId } from '#/lib/site'
 import { companies, site } from '#/lib/site'
 
-type HeroVariant = 'signal' | 'type' | 'now'
-const heroVariants: Array<HeroVariant> = ['signal', 'type', 'now']
-
-export const Route = createFileRoute('/')({
-  validateSearch: (
-    search: Record<string, unknown>,
-  ): { hero?: HeroVariant } => ({
-    hero: heroVariants.find((v) => v === search.hero),
-  }),
-  component: Home,
-})
+export const Route = createFileRoute('/')({ component: Home })
 
 const aistudioWins = [
   {
@@ -87,7 +77,6 @@ const capabilities = [
 ]
 
 function Home() {
-  const { hero = 'signal' } = Route.useSearch()
   const work = listWork()
   const featured = work.filter((w) => w.featured)
   const writing = listWriting().slice(0, 3)
@@ -102,24 +91,14 @@ function Home() {
                 <span className="inline-block size-2.5 animate-pulse rounded-full bg-accent" />
                 Prem Shah · {site.role}
               </p>
-              {hero === 'type' ? (
-                <h1 className="display rise mt-6 text-[clamp(3.25rem,10.5vw,8.75rem)] [animation-delay:80ms]">
-                  Building AI where
-                  <span className="block text-ink-soft">
-                    the <span className="serif-accent text-accent">work</span>{' '}
-                    happens.
-                  </span>
-                </h1>
-              ) : (
-                <h1 className="display rise mt-6 text-[clamp(3.5rem,11vw,9rem)] [animation-delay:80ms] lg:text-[clamp(4rem,6.2vw,6.75rem)]">
-                  Building AI
-                  <span className="block text-ink-soft">
-                    where the{' '}
-                    <span className="serif-accent text-accent">work</span>
-                  </span>
-                  <span className="block">happens.</span>
-                </h1>
-              )}
+              <h1 className="display rise mt-6 text-[clamp(3.5rem,11vw,9rem)] [animation-delay:80ms] lg:text-[clamp(4rem,6.2vw,6.75rem)]">
+                Building AI
+                <span className="block text-ink-soft">
+                  where the{' '}
+                  <span className="serif-accent text-accent">work</span>
+                </span>
+                <span className="block">happens.</span>
+              </h1>
               <p className="rise m-0 mt-8 max-w-xl text-xl leading-relaxed [animation-delay:160ms]">
                 I sit with teams, learn how they actually work, and build AI
                 tools that fit right in. My latest, <SignalPreview />, had sales
@@ -141,13 +120,9 @@ function Home() {
                 </Button>
               </div>
             </div>
-            {hero === 'now' ? (
-              <NowBuilding />
-            ) : hero === 'signal' ? (
-              <div className="hidden lg:block">
-                <WorkMap />
-              </div>
-            ) : null}
+            <div className="hidden lg:block">
+              <WorkMap />
+            </div>
           </div>
         </div>
       </section>
@@ -272,52 +247,5 @@ function Home() {
         </div>
       </section>
     </>
-  )
-}
-
-function NowBuilding() {
-  return (
-    <Link
-      to="/work/$slug"
-      params={{ slug: 'ai-gtm-outreach-platform' }}
-      className="rise group block w-full max-w-sm border-2 border-ink bg-card no-underline shadow-[8px_8px_0_var(--ink)] transition duration-200 [animation-delay:200ms] hover:shadow-[12px_12px_0_var(--ink)]"
-    >
-      <div className="flex items-center justify-between border-b-2 border-ink px-5 py-3">
-        <span className="kicker flex items-center gap-2 !text-ink">
-          <Radio aria-hidden="true" className="size-4 text-accent" />
-          Now building
-        </span>
-        <span className="size-2 animate-pulse rounded-full bg-accent" />
-      </div>
-      <div className="p-5">
-        <p className="display m-0 text-4xl">
-          Signal, <span className="serif-accent text-accent-ink">phase 2</span>
-        </p>
-        <p className="m-0 mt-2 text-ink-soft">
-          Taking deals from first meeting to close:
-        </p>
-        <ul className="m-0 mt-4 list-none space-y-2 p-0">
-          {[
-            'WhatsApp meeting recaps',
-            'Pre-meeting research briefs',
-            'AI follow-up emails',
-          ].map((item) => (
-            <li key={item} className="flex items-center gap-2.5">
-              <span aria-hidden="true" className="text-accent">
-                →
-              </span>
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="flex items-center justify-between bg-ink px-5 py-3 font-mono text-xs tracking-wider text-paper uppercase">
-        Read the case study
-        <ArrowRight
-          aria-hidden="true"
-          className="size-4 transition group-hover:translate-x-1"
-        />
-      </div>
-    </Link>
   )
 }

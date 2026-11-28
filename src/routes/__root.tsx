@@ -14,6 +14,7 @@ import { AgentBridge } from '#/components/AgentBridge'
 import { CursorFollower } from '#/components/CursorFollower'
 import { Footer } from '#/components/Footer'
 import { Header } from '#/components/Header'
+import { RouteProgress } from '#/components/RouteProgress'
 import { site } from '#/lib/site'
 import { jsonLd, person } from '#/lib/structured-data'
 
@@ -33,6 +34,16 @@ export const Route = createRootRoute({
       { property: 'og:description', content: site.tagline },
     ],
     links: [
+      { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+      {
+        rel: 'preconnect',
+        href: 'https://fonts.gstatic.com',
+        crossOrigin: 'anonymous',
+      },
+      {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap',
+      },
       { rel: 'stylesheet', href: appCss },
       { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
       { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
@@ -65,6 +76,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         >
           Skip to content
         </a>
+        <RouteProgress />
         <Header />
         <main id="main">{children}</main>
         <Footer />

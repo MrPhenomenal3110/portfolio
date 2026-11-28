@@ -1,5 +1,4 @@
 @layer ui-sdk;
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
 @import 'tailwindcss';
 @import '@ui-sdk/core/web.css' layer(components);
 @plugin '@tailwindcss/typography';
@@ -740,6 +739,30 @@
   }
   .cursor-follower[data-mode='grow'] {
     background: color-mix(in oklab, var(--accent) 12%, transparent);
+  }
+}
+
+@layer components {
+  .route-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 300ms ease-out,
+      opacity 300ms 200ms;
+  }
+  .route-progress[data-visible] {
+    opacity: 1;
+    transform: scaleX(0.85);
+    transition:
+      transform 8s cubic-bezier(0.1, 0.6, 0.2, 1),
+      opacity 150ms;
   }
 }
 

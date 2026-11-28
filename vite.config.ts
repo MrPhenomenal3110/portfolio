@@ -30,7 +30,14 @@ const config = defineConfig({
         ],
       }),
     },
-    tanstackStart(),
+    tanstackStart({
+      prerender: {
+        enabled: true,
+        crawlLinks: true,
+        failOnError: true,
+        filter: (page) => !/\.(txt|md|xml)$/.test(page.path),
+      },
+    }),
     viteReact({ include: /\.(mdx|js|jsx|ts|tsx)$/ }),
   ],
 })
