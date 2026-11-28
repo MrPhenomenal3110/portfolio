@@ -1,0 +1,62 @@
+import { useState } from 'react'
+import { createFileRoute } from '@tanstack/react-router'
+import { WritingRow } from '#/components/cards'
+import { WritingFilter } from '#/components/WritingFilter'
+import type { WritingKind } from '#/lib/content'
+import { kindLabel, listWriting } from '#/lib/content'
+import { site } from '#/lib/site'
+
+export const Route = createFileRoute('/writing/')({
+  head: () => ({ meta: [{ title: `Writing · ${site.name}` }] }),
+  component: WritingIndex,
+})
+
+type Filter = 'all' | WritingKind
+
+const filters: Array<{ value: Filter; label: string }> = [
+  { value: 'all', label: 'All' },
+  ...(Object.keys(kindLabel) as Array<WritingKind>).map((k) => ({
+    value: k,
+    label: `${kindLabel[k]}s`,
+  })),
+]
+
+function WritingIndex() {
+  const posts = listWriting()
+  const [filter, setFilter] = useState<Filter>('all')
+  const shown =
+    filter === 'all' ? posts : posts.filter((p) => p.kind === filter)
+
+  return (
+    <section className="wrap py-20">
+      <p className="kicker">Writing · {posts.length} pieces</p>
+      <h1 className="display mt-4 text-[clamp(3.5rem,12vw,10rem)]">
+        Takes &amp; <span className="serif-accent text-accent">notes</span>.
+      </h1>
+      <p className="mt-8 max-w-2xl text-xl leading-relaxed text-ink-soft">
+        Essays on building AI products, opinions on where tech is heading, and
+        short notes from the field.
+      </p>
+
+      <div className="mt-14 flex flex-wrap items-center justify-between gap-4">
+        <WritingFilter<Filter>
+          value={filter}
+          options={filters}
+          onChange={setFilter}
+        />
+        <p className="kicker m-0" aria-live="polite">
+          {shown.length} {shown.length === 1 ? 'piece' : 'pieces'}
+        </p>
+      </div>
+
+      <div className="mt-6 border-t-2 border-ink">
+        {shown.map((post) => (
+          <WritingRow key={post.slug} post={post} />
+        ))}
+        {shown.length === 0 && (
+          <p className="py-12 text-ink-soft">Nothing here yet. Soon.</p>
+        )}
+      </div>
+    </section>
+  )
+}
