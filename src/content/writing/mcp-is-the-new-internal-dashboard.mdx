@@ -1,0 +1,19 @@
+---
+title: MCP is the new internal dashboard
+summary: I built a read-only MCP server so executives could question live sales deployments from Claude. It replaced dashboard requests with better questions.
+date: 2026-11-08
+kind: note
+tags: [MCP, AI tooling, Data]
+related: [executive-mcp-server]
+---
+
+Every company has a graveyard of internal dashboards, each answering a question someone had six months ago.
+
+I recently built <CaseLink slug="executive-mcp-server">a remote, read-only MCP server</CaseLink> that lets leadership query our live <CaseLink slug="ai-gtm-outreach-platform">Signal</CaseLink> deployments straight from Claude. Four things surprised me.
+
+- **The questions are better than the dashboards.** People ask what they actually want to know, like _"what's stuck at company X this week, and why?"_, not what someone guessed they'd want to see.
+- **Definitions matter more than charts.** Each deployment defines its stages and "qualified lead" differently. The server exposes those definitions with the data, or the model will cheerfully apply one company's rules to another.
+- **The numbers must match.** The metric tools reuse the client dashboard's own query code. If the chat and the dashboard disagree, people stop trusting both.
+- **Read-only first.** OAuth 2.1 with PKCE, role-scoped access and an audit log from day one made it an easy yes for security.
+
+My bet: the next generation of internal tools will have less UI and more well-scoped, well-defined data access that any assistant can use.

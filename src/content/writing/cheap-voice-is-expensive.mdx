@@ -1,0 +1,26 @@
+---
+title: Cheap voice is expensive
+summary: I built the same voice survey agent on OpenAI, Vapi, LiveKit and ElevenLabs. I started with ElevenLabs to save money and went back to it to save the product.
+date: 2025-12-12
+kind: opinion
+tags: [Voice AI, Build vs buy, Product]
+related: [conversational-voice-research]
+---
+
+When the product _is_ a voice, the voice stack is not a line item you optimise. It's the product.
+
+I learned this building <CaseLink slug="conversational-voice-research">a voice agent that runs survey interviews</CaseLink>. ElevenLabs sounded excellent but was pricey for long conversations, so I went looking for something cheaper.
+
+- **OpenAI Realtime** was fast to build on, but its speech stumbled on numbers and domain terms. That's a dealbreaker for surveys full of scales, percentages and product names.
+- **Vapi** orchestrates many providers, ElevenLabs included. But both speech-to-text and text-to-speech misfired, and every extra hop added latency you could feel mid-sentence.
+- **LiveKit**, self-hosted, was the most flexible, and owning the infrastructure was a real plus. Latency was still a problem, and the voice came out robotic.
+
+Six weeks later we were back on **ElevenLabs**. Its ready-made voice UI components also saved a lot of front-end work.
+
+## What I'd take from it
+
+- **Latency is the UX.** Every provider hop shows up as an awkward pause.
+- **Test on your real script, not their demo.** Numbers, acronyms and jargon break text-to-speech in ways a polished demo never shows.
+- **Price the cost of bad quality too.** A dropped respondent or a garbled answer costs more than the per-minute difference.
+
+Choosing the premium option isn't a failure of cost discipline. It's a decision. Make it on purpose, and build the unit economics around it.

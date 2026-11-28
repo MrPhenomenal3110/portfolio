@@ -1,0 +1,31 @@
+---
+title: Letting executives ask their pipeline questions in plain English
+summary: A remote, read-only MCP server that lets leadership query live sales deployments from Claude, scoped by role.
+client: A private-equity operating team
+role: Engineer
+period: 'Nov 2026'
+stack: [MCP, OAuth 2.1 + PKCE, Supabase JWKS, TypeScript, Railway]
+metrics:
+  - value: 'Read-only'
+    label: by design, with a full audit log
+order: 3
+featured: true
+tone: ink
+---
+
+## The problem
+
+Leadership wanted answers like _"what's stuck in the pipeline at company X this week?"_ Each question turned into a dashboard request, and each dashboard was out of date by the time it shipped.
+
+## What I built
+
+A remote MCP server that plugs the outreach deployments straight into Claude:
+
+- **Auth done properly.** OAuth 2.1 with PKCE, with tokens verified against the platform's identity provider. Users get exactly the deployments their role allows.
+- **Answers that match the client dashboard.** Metric tools reuse the dashboard's own query code, so an executive never sees a number that disagrees with what their team sees.
+- **Read-only and audited.** No writes, and every call is logged.
+- **Definitions travel with the data.** Each deployment exposes its own stage and qualification definitions, so the model doesn't apply one company's rules to another.
+
+## Why it matters
+
+Internal dashboards are slowly giving way to conversational interfaces over trusted data. The work isn't the chat UI. It's scoping, definitions and making sure the numbers agree.

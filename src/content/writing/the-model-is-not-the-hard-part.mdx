@@ -1,0 +1,36 @@
+---
+title: Your AI problem is actually a state machine problem
+summary: 'AI is the feature. Plumbing is the product. The AI in Signal is a few hundred lines; the reason sales reps open it every morning is state, prioritisation, sync and trust.'
+date: 2026-11-20
+kind: opinion
+tags: [AI engineering, GTM, Adoption]
+related: [ai-gtm-outreach-platform]
+---
+
+Every AI demo looks the same: a text box, a clever prompt, a great answer. <CaseLink slug="ai-gtm-outreach-platform">Signal</CaseLink>, the GTM outreach engine I lead, looks nothing like that, and it's the reason sales reps went from reaching about 12 accounts a month to about 115.
+
+The LLM calls are perhaps a few hundred lines of code. Here's where the rest of the work went.
+
+## Prioritisation, not volume
+
+The obvious ask was "find us more leads." But thousands of maybe-leads don't help a sales team. They bury it. The real work was ranking: an ICP score built from past wins, so every rep starts the day on the accounts most likely to convert. More volume only helped once it came with focus.
+
+## State
+
+Has this person been contacted? By whom, on which channel? Did they bounce, reply or say no? Get this wrong and your shiny AI emails the same CFO three times in a week. Signal's outreach state machine was rebuilt over five phases before I trusted it: deduplication, suppression and a lead-level rollup.
+
+## Sync
+
+The CRM is the source of truth, whether you like it or not. Two-way sync with an enterprise CRM, plus an Outlook integration that detects sent mail, threads replies and catches bounces, was roughly ten times the work of any prompt.
+
+## Trust
+
+Reps adopted Signal quickly because it fits how they already work. Every draft can be edited before it goes out, and every automated action can be traced. Nobody has to trust a black box.
+
+## So what?
+
+Pick the model last. Design the state first: what can happen to a lead, in what order, and who is allowed to make it happen. Then put the model in the few places where judgement or language really help.
+
+> A great prompt on a broken state machine is a confident mistake, at scale.
+
+AI is the feature. Plumbing is the product. The teams that win with AI over the next few years won't have the cleverest prompts. They'll have the most boring, reliable plumbing.

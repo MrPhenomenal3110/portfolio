@@ -1,0 +1,68 @@
+---
+title: A GTM factory that goes from zero to a personalised demo and video in 3–4 hours
+summary: Agent skills, a sourcing pipeline and a demo-video pipeline I built from scratch. They turn a prospect's name into a researched target list, a branded demo app and a narrated walkthrough video in an afternoon.
+client: Internal GTM at AiStudio
+role: Architect & engineer
+period: 'Aug → Nov 2026'
+stack:
+  [
+    TypeScript,
+    Zod,
+    Claude (Sonnet & Haiku),
+    Claude Code skills,
+    Clay,
+    Supabase,
+    Playwright,
+    ffmpeg,
+    AI text-to-speech,
+  ]
+metrics:
+  - value: '3–4 hrs'
+    label: from prospect name to demo app + narrated video
+  - value: '50+ / 3,000+'
+    label: companies sourced for a demo / for a client's v0
+  - value: 'From scratch'
+    label: sourcing, demo world, script, recording & voiceover
+order: 2
+featured: true
+tone: lime
+---
+
+## The problem
+
+Once one outreach platform worked, every prospect wanted to see it working _for them_: their market, their target accounts and their sales motion. A credible personalised demo used to mean days of research, data wrangling, app tweaks and screen recording. That made outbound for our own company slow and expensive.
+
+I wanted the opposite: a personalised demo so cheap that we could send one with the first email.
+
+## The factory
+
+I built it as a pipeline in three stages. Each stage writes inspectable artifacts, so you can re-run any step on its own.
+
+### 1. Sourcing
+
+A **chain of Claude Code skills** walks a new deployment through research pack → sourcing → schema & scoring → waterfall enrichment. Underneath sits a **typed ICP-sourcing pipeline** with stages for _extract, find, merge-runs, web-check, enrich, qualify, export_. Each stage writes to a run folder.
+
+Sourcing with LLMs fails quietly: confident inclusions, lazy rejections, competitors slipping into the list. So the pipeline has guardrails built in:
+
+- Competitors are suppressed _before_ qualification, not after.
+- A live rejection watcher shows why companies are being dropped while the run is going.
+- Web-search audits of both rejected _and_ accepted companies are mandatory.
+- Companies already in the CRM are filtered out, so only net-new targets come through.
+
+### 2. The demo world
+
+The skills rebrand the outreach app for the prospect and **seed a realistic demo world**: target accounts, sales reps owning regions, conversations, AI drafts, calls, tasks and buying signals, all anchored to today's date so the demo never looks stale.
+
+### 3. The demo video
+
+The part I'm proudest of, built from scratch:
+
+- **Script first.** The structure is problem → product → proof → pilot, with scene-by-scene narration, pacing notes and pronunciation rules.
+- **Scripted screen recording.** A Playwright recorder captures each scene in a fresh browser, so every take starts from a clean demo state and can be re-recorded on its own when the UI changes.
+- **AI voiceover.** Each scene's clip is generated from the script. Tricky names and places are respelled in the voice text only, never in the subtitles, so they sound right _and_ read right.
+- **A code-driven edit.** A JSON edit plan holds every part's take, trims, speed and voice clip. An ffmpeg build script assembles the final cut, title and results cards are rendered from HTML, and subtitles are exported as a switchable track plus a separate `.srt` file.
+- **Iterate scene by scene.** Changing one line of narration means regenerating one clip and rebuilding one part, not re-editing the whole video.
+
+## Outcome
+
+The full run, from **sourcing → demo world → script → recording → AI voiceover → final cut**, now takes **3–4 hours**. Sourcing scales with the job: 50+ companies for a demo, 3,000+ for a client's v0. A personalised demo plus video used to be a multi-day project. It's now something we do routinely for internal GTM outreach, which makes our own outbound much faster.

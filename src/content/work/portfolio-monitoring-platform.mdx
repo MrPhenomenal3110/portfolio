@@ -1,0 +1,27 @@
+---
+title: Replacing quarterly spreadsheet chaos for an investment firm
+summary: A portfolio-monitoring platform that collects company metrics, validates them, versions the commentary and generates the board report.
+client: An investment firm
+role: Lead frontend & full-stack engineer
+period: '2025 → 2026'
+stack: [React 19, Supabase, Postgres, Background workers, DOCX generation]
+metrics:
+  - value: 'Quarterly'
+    label: MIS cycle moved off email & Excel
+order: 4
+tone: accent
+---
+
+## The problem
+
+Every quarter, portfolio companies emailed spreadsheets, analysts reconciled them by hand, and someone assembled a long report in Word. Errors surfaced late, usually in front of the partners.
+
+## What I built
+
+- **Structured metric collection** with validations that catch mistakes when data comes in, not three weeks later.
+- **Cap tables and versioned commentary**, so the firm can see what changed between quarters and who changed it.
+- **Report generation as background jobs.** Validated data becomes a formatted DOCX report without anyone copying and pasting.
+
+## Key takeaways
+
+Financial teams don't want AI magic first. They want a system of record they trust. Once that existed, adding document intelligence on top was the easy part.

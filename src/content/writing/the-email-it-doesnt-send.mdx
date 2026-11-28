@@ -1,0 +1,26 @@
+---
+title: The best AI feature is the email it doesn't send
+summary: Building deal-origination tooling for a PE firm taught me that in relationship businesses, guardrails are the product.
+date: 2026-08-06
+kind: essay
+tags: [AI engineering, Private equity, Guardrails]
+related: [signal-for-deals]
+---
+
+In sales outreach, a mistake costs you a lead. In private equity, emailing a founder twice, from two different deal theses, can cost you the relationship and the deal.
+
+When we built <CaseLink slug="signal-for-deals">Signal for Deals</CaseLink> for a PE firm's deal team, the hardest product decisions weren't about generating better emails. They were about deciding when _not_ to send one.
+
+## Guardrails we built first
+
+- **Cross-thesis awareness.** The same company can sit in several sub-sector theses. Signal shows what has already happened elsewhere (replied, emailed, called) and asks before anyone reaches out again.
+- **Do-not-contact belongs to the person**, across email, calls and LinkedIn. The reason matters: "already a client" pauses the whole company, while "wrong number" only affects that one contact.
+- **Review tags.** A company that needs a financial or commercial-fit check gets parked, so it can't be contacted by accident while the question is open.
+
+## Measure outcomes, not effort
+
+AI makes activity cheap: anyone can send a thousand emails. So the weekly report ranks theses by **qualified reply rate**, not emails sent. Built-in A/B experiments use random assignment, so the team doesn't fool itself about what works.
+
+## So what?
+
+The more an AI tool can do on its own, the more its value shifts to what it _refuses_ to do without a human. Build that part first.

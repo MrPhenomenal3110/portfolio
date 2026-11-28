@@ -1,0 +1,39 @@
+---
+title: Forward deployed engineering is product management with a compiler
+summary: What the job actually looks like, from one vague ask to a platform running across a PE portfolio, and on a client's own infrastructure.
+date: 2026-11-27
+kind: essay
+tags: [Career, Forward deployed, Product]
+related: [ai-gtm-outreach-platform, outreach-platform-factory, signal-for-deals]
+---
+
+I joined AiStudio as engineering hire #3, with a title most people outside a handful of companies hadn't heard of: Forward Deployed Engineer. Now every AI startup seems to be hiring for it. Here's what the job looks like in practice.
+
+## It starts with a vague ask
+
+The brief for what became <CaseLink slug="ai-gtm-outreach-platform">Signal</CaseLink> was roughly _"help our SDRs sell more with AI."_ The obvious reading was "generate more leads and write the emails." Sitting with the sales team told a different story. Research was eating their days, so each rep reached about a dozen accounts a month, and more leads would only have buried them.
+
+So the real problem was **volume and focus**: widen the funnel, then rank it so reps only work the best leads. That reframing came from watching people work, not from a spec.
+
+## Then you ship into their world
+
+Reps didn't need another tab. Signal plugs into their CRM, their Outlook and, more recently, WhatsApp. Adoption came fast because it fit how they already worked. The result was ten times the accounts reached per rep.
+
+## Then you never build it from scratch again
+
+The best part of the job is spotting the pattern behind the bespoke build:
+
+- Signal started at one company and now runs, customised, at **5+ portfolio companies** in parallel.
+- I built <CaseLink slug="outreach-platform-factory">a factory around it</CaseLink>: agent skills plus a sourcing and demo-video pipeline. It takes a prospect's name to a personalised demo app and a narrated walkthrough in **3–4 hours**.
+- When the PE firm's own deal team needed origination tooling, we forked Signal into <CaseLink slug="signal-for-deals">**Signal for Deals**</CaseLink> and had a working version in **4 days**.
+
+## And sometimes you hand it over
+
+Signal for Deals now runs on the firm's own infrastructure, because deal data is sensitive. Forward deployed sometimes means literally deployed inside the client's walls.
+
+## Key takeaways
+
+- **The stated problem is rarely the real one.** The skill that matters most is noticing the gap.
+- **Adoption is the metric.** Code nobody opens is a demo, not a product.
+- **Make every build reusable.** My best work came from asking _"how do I never build this from scratch again?"_
+- **You'll write less "clean" code and more code that lives.** Get comfortable with that.
