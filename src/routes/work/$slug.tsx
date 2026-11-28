@@ -17,7 +17,7 @@ export const Route = createFileRoute('/work/$slug')({
     const path = `/work/${loaderData.slug}`
     const base = seo({
       title: loaderData.title,
-      description: loaderData.summary,
+      description: loaderData.description ?? loaderData.summary,
       path,
       type: 'article',
     })

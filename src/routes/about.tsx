@@ -13,7 +13,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@ui-sdk/react/tooltip'
 import { ArrowUpRight } from 'lucide-react'
 import { CopyEmail } from '#/components/CopyEmail'
 import type { CompanyId } from '#/lib/site'
-import { bio, certifications, experience, skills } from '#/lib/profile'
+import { certifications, experience, skills } from '#/lib/profile'
 import { seo } from '#/lib/seo'
 import { jsonLd, profilePage } from '#/lib/structured-data'
 import { formatMonth } from '#/lib/content'
@@ -24,7 +24,8 @@ export const Route = createFileRoute('/about')({
   head: () => {
     const base = seo({
       title: 'About',
-      description: `${bio[0]} ${bio[1]}`,
+      description:
+        'Prem Shah, Forward Deployed Engineer at AiStudio. I build AI tools that fit how teams already work: GTM engines, MCP servers and voice agents.',
       path: '/about',
       type: 'profile',
     })
@@ -90,7 +91,7 @@ function About() {
                 <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border-2 border-ink bg-white p-1.5">
                   <img
                     src={companies.aistudio.logo}
-                    alt=""
+                    alt={`${companies.aistudio.name} logo`}
                     className="size-full min-h-0 object-contain"
                   />
                 </span>
@@ -125,7 +126,7 @@ function About() {
                         <span className="lift-face lift-face-sm flex size-12 items-center justify-center overflow-hidden rounded-lg border-2 border-ink bg-white p-1.5">
                           <img
                             src={companies[id].logo}
-                            alt=""
+                            alt={`${companies[id].name} logo`}
                             className="size-full min-h-0 object-contain"
                           />
                         </span>
@@ -217,7 +218,7 @@ function About() {
                 <TimelineMarker>
                   <img
                     src={companies[e.company].logo}
-                    alt=""
+                    alt={`${companies[e.company].name} logo`}
                     className="size-full min-h-0 object-contain"
                   />
                 </TimelineMarker>

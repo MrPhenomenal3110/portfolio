@@ -65,7 +65,11 @@ function CompanyBadge({ id }: { id: CompanyId }) {
   const c = companies[id]
   return (
     <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white p-1">
-      <img src={c.logo} alt="" className="size-full min-h-0 object-contain" />
+      <img
+        src={c.logo}
+        alt={`${c.name} logo`}
+        className="size-full min-h-0 object-contain"
+      />
     </span>
   )
 }

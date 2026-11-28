@@ -5,6 +5,7 @@ export type Metric = { value: string; label: string }
 export type WorkMeta = {
   title: string
   summary: string
+  description?: string
   client: string
   role: string
   period: string
@@ -20,6 +21,7 @@ export type WritingKind = 'essay' | 'opinion' | 'note'
 export type WritingMeta = {
   title: string
   summary: string
+  description?: string
   date: string
   kind: WritingKind
   tags: Array<string>
