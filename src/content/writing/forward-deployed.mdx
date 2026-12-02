@@ -1,39 +1,52 @@
 ---
-title: Forward deployed engineering is product management with a compiler
-summary: What the job actually looks like, from one vague ask to a platform running across a PE portfolio, and on a client's own infrastructure.
+title: The two halves of forward deployed engineering
+summary: One startup taught me to ship fast with real users, another to ship carefully. Forward deployed engineering needs both, often on the same day.
+description: Forward deployed engineering needs speed and rigour. How two very different startups taught me both, and how I use them at AiStudio.
 date: 2026-11-27
 kind: essay
-tags: [Career, Forward deployed, Product]
+tags: [Career, Forward deployed, Engineering]
 related: [signal, gtm-factory, signal-deals]
 ---
 
-I joined AiStudio as engineering hire #3, with a title most people outside a handful of companies hadn't heard of: Forward Deployed Engineer. Now every AI startup seems to be hiring for it. Here's what the job looks like in practice.
+I joined AiStudio as engineering hire #3, with a title most people hadn't heard of: Forward Deployed Engineer. In practice, it means I work directly with clients and our co-founders, figure out what a team actually needs, and build it into the way they already work, sometimes on their own infrastructure.
 
-## It starts with a vague ask
+Nobody teaches that job directly. I learned its two halves at two very different startups first.
 
-The brief for what became <CaseLink slug="signal">Signal</CaseLink> was roughly _"help our SDRs sell more with AI."_ The obvious reading was "generate more leads and write the emails." Sitting with the sales team told a different story. Research was eating their days, so each rep reached about a dozen accounts a month, and more leads would only have buried them.
+## Speed: [Bot9.ai (Dukaan)](/about#experience-bot9)
 
-So the real problem was **volume and focus**: widen the funnel, then rank it so reps only work the best leads. That reframing came from watching people work, not from a spec.
+My first real engineering job was at a fast-moving startup with real users and the founders a message away. We moved quickly: critical code was reviewed with a senior engineer, and the rest shipped fast, because customers were waiting and every day counted.
 
-## Then you ship into their world
+Working that close to the founders, I saw product decisions made in hours, and learned to tell what genuinely needs a second pair of eyes from what can ship today. I redesigned the app's real-time sync when it broke for daily users, and shipped features thousands of people used every day.
 
-Reps didn't need another tab. Signal plugs into their CRM, their Outlook and, more recently, WhatsApp. Adoption came fast because it fit how they already worked. The result was ten times the accounts reached per rep.
+## Rigour: [Scaler](/about#experience-scaler)
 
-## Then you never build it from scratch again
+Then I joined Scaler, also a startup, but one with well-defined processes. This was early 2025, just before AI changed how most teams write code.
 
-The best part of the job is spotting the pattern behind the bespoke build:
+Changes went through staging and UAT before release. Every piece of business logic needed thorough unit tests. I reviewed my own pull requests first, then a senior engineer would go through them for hours, catching small mistakes I had missed. Releases ran on a cycle, and every incident got a root-cause analysis.
 
-- Signal started at one company and now runs, customised, at **5+ portfolio companies** in parallel.
-- I built <CaseLink slug="gtm-factory">a factory around it</CaseLink>: agent skills plus a sourcing and demo-video pipeline. It takes a prospect's name to a personalised demo app and a narrated walkthrough in **3–4 hours**.
-- When the PE firm's own deal team needed origination tooling, we forked Signal into <CaseLink slug="signal-deals">**Signal for Deals**</CaseLink> and had a working version in **4 days**.
+I also saw a full product team at work: a designer, a product manager and an analyst reading A/B test results, with sprints planned in story points. Our engineering manager was the company's Technical Director, and our discussions with him and the senior engineers changed how I think about building things that last. Above all, I watched our product manager translate between engineering and the business: turning important asks into clear requirements, and pushing back on ones that wouldn't add value or weren't a priority yet.
 
-## And sometimes you hand it over
+## Where the two meet: [AiStudio](/about#experience-aistudio)
 
-Signal for Deals now runs on the firm's own infrastructure, because deal data is sensitive. Forward deployed sometimes means literally deployed inside the client's walls.
+AiStudio is where I rode the AI wave. The company lives up to its name: we use AI to its fullest, in what we build for clients and in how we build it, and today we even have an internal automation team building tools that improve our own developer experience.
+
+Forward deployed work needs both of those earlier lessons, often on the same day, plus the translating.
+
+**I'm the translator now.** There's no product manager between me and the client, so working out what to build happens in conversations with the client's team and our co-founders. With <CaseLink slug="signal">Signal</CaseLink>, the brief was roughly _"help our sales reps sell more with AI."_ It took a few meetings to find the real problem: reps were spending their days on research and content curation instead of selling. Part of the job is also saying no: like the product manager I learned from, I push back on asks that won't add value or aren't a priority yet.
+
+**Speed or care, case by case.** A demo for a prospect should ship fast. Anything that writes to a client's CRM or emails their customers gets staging, review and small steps that can be rolled back. Before building Signal properly, we mapped the whole sales process as states, [which I wrote about separately](/writing/state-machines).
+
+**Inside the client's world.** Sometimes that means their CRM, inbox and WhatsApp. Sometimes it means their servers: <CaseLink slug="signal-deals">Signal for Deals</CaseLink>, our deal-origination platform for a PE firm, runs on the firm's own infrastructure because deal data is sensitive.
+
+**The invisible part: data compliance.** Every client comes with rules about where their data can go, and none of it shows up in a demo. If the client is a European company, for example, the AI has to process their data inside Europe, so every model call goes through a provider hosted there. Personal details get stripped from notes before they reach a model. A tool that can only run elsewhere only ever sees public facts. And every new third-party service goes on the client's list of approved data processors before it ships. Nobody notices when this is done right, but get it wrong and nothing else matters.
+
+**Room to explore.** AiStudio gives me room to try things nobody has asked for yet. <CaseLink slug="gtm-factory">The factory</CaseLink> started as a conversation with our co-founders about something simple: every client gets a fresh deployment, so how do we carry our learnings from one to the next? It grew into much more. Later, I tried making demo videos with Claude Code on my own, just to see if it would work, and turned it into a playbook anyone on the team can use. It fit the factory so well that every prospect now gets research, a personalised demo product and a narrated demo video, in 3 to 4 hours.
+
+**Making every deployment count.** Signal started at one company and now runs, customised, at 5+ portfolio companies. Each one teaches us something, and the factory turns those lessons into sharper, better-defined offerings for the next client.
 
 ## Key takeaways
 
-- **The stated problem is rarely the real one.** The skill that matters most is noticing the gap.
-- **Adoption is the metric.** Code nobody opens is a demo, not a product.
-- **Make every build reusable.** My best work came from asking _"how do I never build this from scratch again?"_
-- **You'll write less "clean" code and more code that lives.** Get comfortable with that.
+- **Speed and rigour both have their place.** The skill is knowing which one the moment needs.
+- **The first brief is rarely the real problem.** It usually takes a few conversations to find it.
+- **Sitting close to founders and clients teaches you fast.** You see the trade-offs behind every decision.
+- **Make every deployment count.** Capture what each one teaches you, so the next one starts ahead.

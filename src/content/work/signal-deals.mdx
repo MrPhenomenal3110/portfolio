@@ -1,6 +1,6 @@
 ---
 title: 'Signal for Deals: thesis-led deal origination for a PE firm'
-summary: We took Signal from sales outreach to private equity. A deal team writes a thesis, and Signal ranks the companies in that space, finds the founders and owners, drafts the outreach and tracks every reply in one place.
+summary: A PE deal team was running origination on spreadsheets. Their problem had the same bones as Signal's, so we reshaped Signal around investment theses and had a working v1 in four days.
 description: 'Signal for Deals: thesis-led deal origination for a PE firm. Ranks companies, finds founders, drafts outreach. v1 in 4 days, now on-prem.'
 client: A PE firm's deal & sub-sector thesis (SST) team
 role: Lead engineer, end to end
@@ -27,38 +27,49 @@ order: 1.5
 tone: ink
 ---
 
-## The problem
+## How it started
 
-Private equity origination usually starts with an idea, like _"defence suppliers are undervalued"_, and ends in a spreadsheet. Analysts build long company lists by hand, guess who owns each business, write to founders one by one and track replies in their inboxes. With several theses running at once, nobody can easily tell whether a company has already been approached by a colleague.
+Our co-founders met the deal and M&A team of a private equity firm. Their origination still ran on spreadsheets. Analysts researched companies by hand, tracked outreach in sheets and inboxes, and with several investment theses running at once, nobody could easily tell whether a colleague had already approached a company.
 
-## What we built
+Our co-founders, another engineer and I saw an opportunity, and we proposed two products:
 
-Signal for Deals turns each investment thesis into its own pipeline:
+1. **A research agent.** Give it a sub-sector thesis and it returns a curated list of companies that fit the thesis's requirements. My teammate built this one.
+2. **Everything after the list.** Ranking those companies, reaching the right people and following through to a qualified conversation. This one was mine.
 
-- **Thesis first.** Each sub-sector thesis (SST) captures one sub-sector and the investment angle. That angle drives everything downstream, from scoring to the AI-written paragraph in every email.
-- **Rank the universe.** Upload a company list and Signal scores every company on size, growth, business model and ownership and succession signals. Scoring can be generated straight from the investment angle.
-- **Find the right people.** Enrichment resolves each company and then finds the founders and decision-makers, with emails and phones.
-- **Personal outreach at scale.** Emails are drafted from the thesis and researched per company, in ten languages, then pushed to Outlook for the analyst to send. Calls and LinkedIn are tracked alongside.
+## The same problem in a different suit
+
+Deal origination sounded new, but the fundamentals were exactly those of <CaseLink slug="signal">Signal</CaseLink>: research, enrich, rank, prioritise, reach out, follow up, qualify. We had already mapped those steps as [states](/writing/state-machines) for Signal, so most of the engine carried over. I forked it and had a working v1 in four days.
+
+The one real difference: a sales rep works a single pipeline, while an analyst works several sub-sector theses at once, each with its own investment angle. So the thesis became the centre of the product.
+
+## What it does
+
+- **Thesis first.** Each thesis captures one sub-sector and the investment angle. That angle drives everything downstream, from how companies are scored to the paragraph written into every email.
+- **Rank the list.** Signal scores every company on size, growth, business model and ownership or succession signals, so analysts start with the most promising ones.
+- **Find the right people.** It finds the founders and decision makers behind each company, with contact details.
+- **Personal outreach.** Emails are drafted from the thesis and the company's own story, in ten languages, then pushed to Outlook for the analyst to review and send. Calls and LinkedIn are tracked alongside.
 - **One daily worklist.** Every contact sorts into _replies to handle, follow-ups due, to contact, awaiting reply_ or _needs attention_. Replies are pulled in and classified automatically.
 
 ## Built for relationships
 
-In PE, contacting the same founder twice, or the wrong way, costs more than a lost lead. So guardrails come first:
+In sales, a mistake costs you a lead. In private equity, emailing a founder twice from two different theses can cost you the relationship and the deal. So the guardrails came first:
 
 - **Cross-thesis awareness.** The same company can sit in several theses. Signal shows what has already happened elsewhere and asks before anyone reaches out again.
 - **Do-not-contact belongs to the person**, across every channel, and the reason decides whether the whole company is paused.
 - **Review tags** park a company that needs a financial or commercial-fit check before anyone reaches out.
 
+The more an AI tool can do on its own, the more its value shifts to what it refuses to do without a human.
+
 ## Running on their infrastructure
 
-After the first version was built and proven, Signal for Deals moved onto the **firm's own infrastructure**. Deal data is sensitive, so the platform now runs inside the client's environment instead of ours, and I continue to develop it there. It is also the team's system of record: there's no external CRM.
+Once the first version had proven itself, Signal for Deals moved onto the **firm's own infrastructure**. Deal data is sensitive, so the platform now runs inside the client's environment instead of ours, and I continue to develop it there. It is also the team's system of record: there's no separate CRM. I wrote about this side of the job in [The two halves of forward deployed engineering](/writing/forward-deployed).
 
 ## Measuring what matters
 
-A weekly report email ranks theses by **qualified reply rate**, not activity, so the team sees which theses are actually working. Built-in A/B experiments compare outreach approaches, with random assignment to keep the results honest.
+A weekly report ranks theses by **qualified reply rate**, not by emails sent, so the team can see which theses are actually working and where to spend its time.
 
 ## Key takeaways
 
-- **Same engine, different workflow.** Most of Signal carried over from sales to deals. The value was in reshaping it around how a deal team thinks: theses, not territories.
+- **Look for the fundamentals.** A new domain often hides a problem you've already solved. Spotting that early is why the first version took days instead of a rebuild from scratch.
+- **Reshape it around how the team thinks.** The value wasn't in copying Signal. It was in rebuilding it around theses instead of a single pipeline.
 - **Guardrails are the product.** In relationship-driven work, _not_ sending an email is often the most important feature.
-- **Measure outcomes, not effort.** Ranking theses by qualified replies instead of emails sent makes it obvious which ones deserve more of the team's time.

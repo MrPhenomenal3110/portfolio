@@ -1,6 +1,6 @@
 ---
-title: 'Signal: 10× more accounts per SDR, without burying reps in leads'
-summary: AI embedded into an enterprise sales team's existing workflow. It fills the top of the funnel and ranks every lead so reps only work the best ones. This is the first deployment; 4–5 more portfolio companies now run their own customised versions in parallel.
+title: 'Signal: 10× more accounts per sales rep, without burying them in leads'
+summary: AI embedded into an enterprise sales team's existing workflow. It fills the top of the funnel and ranks every lead so reps only work the best ones. This is the first deployment; 4 to 5 more portfolio companies now run their own customised versions in parallel.
 description: 'Signal, the AI GTM engine I built and lead: 10× more accounts reached per sales rep, now running at 5+ PE portfolio companies.'
 client: A PE-backed facility-services group · first deployment
 role: Product lead & lead engineer
@@ -20,9 +20,9 @@ stack:
   ]
 metrics:
   - value: '10×'
-    label: accounts reached per SDR, per month
+    label: accounts reached per sales rep, per month
   - value: '6×'
-    label: qualified leads per SDR, per month
+    label: qualified leads per sales rep, per month
   - value: '132'
     label: qualified leads in the first 12 weeks live
 order: 1
@@ -30,47 +30,64 @@ featured: true
 tone: accent
 ---
 
-## The problem
+## Finding the real problem
 
-Most of an SDR's day went on research, not selling. Reps reached **around a dozen accounts a month**, follow-ups slipped, and outbound could only grow by hiring more people.
+The brief was vague, and nobody could say exactly what was slowing the sales team down. So we didn't start by building. We started by asking where a rep's day actually went. Turning a vague brief into the real problem is one of the most important parts of forward deployed work, alongside shipping inside the client's own infrastructure, as we did with <CaseLink slug="signal-deals">Signal for Deals</CaseLink>. I wrote about both in [The two halves of forward deployed engineering](/writing/forward-deployed).
 
-## The real challenge: volume _and_ focus
+It took a few meetings and a fair bit of back and forth to get a clear answer, and it wasn't selling. Most of a rep's time went on **research and content curation**: digging into accounts, working out who to contact, and figuring out what to say on a call or write in an email. Each rep reached about a dozen accounts a month.
 
-More leads alone doesn't help. Thousands of "maybe" leads just bury a sales team. The goal was to **increase the volume of probable leads and prioritise them**, so reps only spend time on the ones most likely to convert.
+That was the gap. Research and writing are exactly what AI is good at. Good reps are exceptional at selling: building trust and reading a room. So the goal became clear: **take the research and curation off their plate, and let them spend their day on the part of the job they're best at.**
 
-## Phase 1: the top of the funnel
+## More leads wasn't the answer
 
-Signal runs outreach until a prospect agrees to talk:
+Generating more leads on its own wouldn't have helped. Hand a sales team thousands of maybes and you bury it. Reps needed more of the _right_ leads, ranked, so every hour went to the accounts most likely to convert.
 
-- **Find & rank.** It sources and enriches companies, then scores every account against criteria drawn from past wins.
-- **Prepare.** It finds the right decision maker and drafts emails, LinkedIn messages and call prep.
-- **Act & track.** Reps review and send from their own inbox. Every touch is tracked and synced to the CRM, and outcomes feed back into the scoring.
+## Phase 1: filling the top of the funnel
+
+Signal does everything up to the moment a prospect agrees to talk:
+
+- **Find and rank.** It sources and enriches companies, then scores every account on what past wins had in common.
+- **Prepare.** It finds the decision maker and drafts the email, the LinkedIn message and the call prep.
+- **Act and track.** Reps review and send from their own inbox. Every touch syncs to the CRM, and every reply sharpens the ranking.
+
+Under all of this sits the decision that mattered most, and it wasn't about AI. Before building anything substantial, we mapped the whole sales process as a set of **states**: every stage a lead can be in, and every way it can move to the next. That map gave us and the sales team one shared picture of the entire process, and it made everything we built afterwards simpler:
+
+- **Prioritisation.** Each rep's daily list is ranked by how well a company fits, where each conversation stands, and how interested the last reply sounded. Leads waiting on a reply come first; finished ones drop away.
+- **Follow-ups.** They come from how long a lead has sat in one state.
+- **AI.** It can only suggest moves the map allows, so it never goes off-script.
+
+I go deeper into it in [Your AI problem is actually a state machine problem](/writing/state-machines).
 
 ## Results
 
-| Per SDR, per month     | Before | After | Change  |
-| ---------------------- | ------ | ----- | ------- |
-| Accounts reached       | ~12    | ~115  | **10×** |
-| Successful connections | ~7     | ~88   | **13×** |
-| Interested responses   | ~4     | ~37   | **9×**  |
-| Qualified leads        | 2      | 12    | **6×**  |
+| Per sales rep, per month | Before | After | Change  |
+| ------------------------ | ------ | ----- | ------- |
+| Accounts reached         | ~12    | ~115  | **10×** |
+| Successful connections   | ~7     | ~88   | **13×** |
+| Interested responses     | ~4     | ~37   | **9×**  |
+| Qualified leads          | 2      | 12    | **6×**  |
 
-**132 qualified leads in the first 12 weeks live.** It's now the first thing SDRs open each morning.
+**132 qualified leads in the first 12 weeks.** The job got less hectic and more productive at the same time, and today Signal is the first tab reps open every morning.
 
 ## Phase 2: the middle of the funnel (in progress)
 
-Now I'm helping sales reps move deals from first meeting to close:
+Once Phase 1 was live, the next gap showed up further down the funnel. After a lead was qualified, inside sales handed it over to a technical sales rep, and that handover is where knowledge got lost. The meetings that followed happened sometimes in person and sometimes online, but much of what was said never reached the CRM. Filling in CRM forms was friction nobody wanted, so context lived in reps' heads and personal notes.
 
-- **AI meeting recaps on WhatsApp.** After each meeting, Signal interviews the rep by text or voice note and turns the answers into CRM notes and a next step. No forms to fill in.
-- **Pre-meeting research briefs** on every prospect.
-- **Opportunity tracking, meeting booking and AI follow-up emails** in one place.
+So we proposed Phase 2: bring the technical sales reps onto Signal, so the whole journey, from first email to closed deal, lives on one platform.
+
+- **Meetings booked through Signal.** Inside sales schedules and reschedules the technical rep's meetings in Signal, so it knows exactly when every meeting happens.
+- **A WhatsApp debrief after every meeting.** Afterwards, the rep answers a few questions on WhatsApp, by voice note or text, whichever suits them. AI turns the answers into structured CRM notes and a suggested next step. No forms, and nothing is lost in the handover.
+- **Every lead and follow-up in one place.** Technical reps track their pipeline in Signal instead of relying on memory or their own note-taking.
+- **A research brief** on every prospect before the first meeting.
 
 ## What made it work
 
-> We don't build one product and ask every team to adapt to it. We fit AI to the workflow each team already has, and make that workflow dramatically more productive.
+Looking back, three decisions mattered more than any model:
 
-Signal is a new tool, but it's built around how reps already work and connected to their CRM, inbox and WhatsApp. Reps were onboarded quickly and adopted it fast, and because every AI output can be reviewed before it goes out, they trusted it.
+- **We started with the work, not the AI.** The brief was vague, so we spent the first meetings learning where reps' days actually went. Everything we built traces back to that answer.
+- **We mapped the process before building it.** The state map gave the whole team one picture of how a lead moves, from first email to signed deal.
+- **We kept reps in control.** Signal plugs into the CRM, inbox and WhatsApp they already use, and every AI draft is approved by a rep before it goes out. That's why adoption was quick, and why reps trust it.
 
 ## Outcome
 
-This case study covers the **first company**. The same approach now runs **in parallel at 4–5 other portfolio companies**, each customised to how that team sells. I lead product direction across them and mentor the engineers working on it.
+This is the story of the first company. The same playbook now runs in parallel at **4 to 5 more portfolio companies**, each tuned to how that team sells. I lead product across all of them and mentor the engineers building it.

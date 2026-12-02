@@ -1,7 +1,7 @@
 ---
-title: A GTM factory that goes from zero to a personalised demo and video in 3–4 hours
-summary: Agent skills, a sourcing pipeline and a demo-video pipeline I built from scratch. They turn a prospect's name into a researched target list, a branded demo app and a narrated walkthrough video in an afternoon.
-description: "Agent skills plus sourcing and demo-video pipelines that take a prospect's name to a personalised demo and narrated video in 3–4 hours."
+title: A GTM factory that goes from zero to a personalised demo and video in 3 to 4 hours
+summary: What began as a conversation with our co-founders about carrying learnings from one deployment to the next became a GTM factory. From a prospect's name, it produces research, a branded demo app and a narrated demo video in an afternoon.
+description: "Agent skills plus sourcing and demo-video pipelines that take a prospect's name to a personalised demo and narrated video in 3 to 4 hours."
 client: Internal GTM at AiStudio
 role: Architect & engineer
 period: 'Aug → Nov 2026'
@@ -18,52 +18,59 @@ stack:
     AI text-to-speech,
   ]
 metrics:
-  - value: '3–4 hrs'
+  - value: '3-4 hrs'
     label: from prospect name to demo app + narrated video
   - value: '50+ / 3,000+'
     label: companies sourced for a demo / for a client's v0
-  - value: 'From scratch'
-    label: sourcing, demo world, script, recording & voiceover
+  - value: '~1 hr'
+    label: of a person's time for a finished, narrated demo video
 order: 2
 featured: true
 tone: lime
 ---
 
-## The problem
+## How it started
 
-Once one outreach platform worked, every prospect wanted to see it working _for them_: their market, their target accounts and their sales motion. A credible personalised demo used to mean days of research, data wrangling, app tweaks and screen recording. That made outbound for our own company slow and expensive.
+The factory began as a conversation between me and our co-founders about something basic: every client gets a fresh deployment, so how do we carry forward what we learned on the last one, instead of relearning it each time?
 
-I wanted the opposite: a personalised demo so cheap that we could send one with the first email.
+That small question grew into something much bigger: one place where the lessons from every deployment live, so they compound. Each time we deployed Signal for a new company, we learned something, whether a better way to source targets, a sharper scoring rule or a cleaner demo. Kept in one place, every deployment makes the next offering sharper and better defined.
 
-## The factory
+## What the factory is
 
-I built it as a pipeline in three stages. Each stage writes inspectable artifacts, so you can re-run any step on its own.
+The factory is our past deployments, written down as a set of AI agent skills. Each skill captures one step we have done before and know how to do well: researching a market, sourcing target companies, scoring them, building a demo product, making a demo video.
 
-### 1. Sourcing
+When a new prospect comes along, we run the skills in order. Every run leaves its work behind in a folder, so any step can be checked, tweaked and re-run on its own. And when a deployment teaches us something new, we update the skill, so the next prospect gets the improvement for free.
 
-A **chain of Claude Code skills** walks a new deployment through research pack → sourcing → schema & scoring → waterfall enrichment. Underneath sits a **typed ICP-sourcing pipeline** with stages for _extract, find, merge-runs, web-check, enrich, qualify, export_. Each stage writes to a run folder.
+## What it produces
 
-Sourcing with LLMs fails quietly: confident inclusions, lazy rejections, competitors slipping into the list. So the pipeline has guardrails built in:
+Give the factory a prospect's name, and in 3 to 4 hours it produces three things.
 
-- Competitors are suppressed _before_ qualification, not after.
-- A live rejection watcher shows why companies are being dropped while the run is going.
-- Web-search audits of both rejected _and_ accepted companies are mandatory.
-- Companies already in the CRM are filtered out, so only net-new targets come through.
+### 1. A researched target list
 
-### 2. The demo world
+The factory works out who the prospect should be selling to and builds the list: around 50 companies for a demo, or 3,000+ when it's the first version of a real client deployment.
 
-The skills rebrand the outreach app for the prospect and **seed a realistic demo world**: target accounts, sales reps owning regions, conversations, AI drafts, calls, tasks and buying signals, all anchored to today's date so the demo never looks stale.
+AI-driven sourcing has a habit of failing quietly, by confidently including the wrong companies or lazily rejecting good ones. So the factory checks its own work: competitors are removed before anything is scored, companies the client already works with are filtered out, and both the accepted and the rejected companies get a second look on the web.
 
-### 3. The demo video
+### 2. A demo product built for them
 
-The part I'm proudest of, built from scratch:
+The factory rebrands our product for the prospect and fills it with a realistic demo world: target accounts, sales reps covering regions, conversations, AI-drafted emails, calls, tasks and buying signals. Everything is dated to today, so the demo never looks stale.
 
-- **Script first.** The structure is problem → product → proof → pilot, with scene-by-scene narration, pacing notes and pronunciation rules.
-- **Scripted screen recording.** A Playwright recorder captures each scene in a fresh browser, so every take starts from a clean demo state and can be re-recorded on its own when the UI changes.
-- **AI voiceover.** Each scene's clip is generated from the script. Tricky names and places are respelled in the voice text only, never in the subtitles, so they sound right _and_ read right.
-- **A code-driven edit.** A JSON edit plan holds every part's take, trims, speed and voice clip. An ffmpeg build script assembles the final cut, title and results cards are rendered from HTML, and subtitles are exported as a switchable track plus a separate `.srt` file.
-- **Iterate scene by scene.** Changing one line of narration means regenerating one clip and rebuilding one part, not re-editing the whole video.
+### 3. A narrated demo video, made by AI
+
+This part came later. I tried it on my own, just to see whether it would work, and it fit the factory so well that it became part of it.
+
+I turned everything I learned into a playbook that Claude Code follows, so anyone on the team can now get a demo video by briefing it with the product and the scenes to show. Claude Code does the rest:
+
+- **Asks first.** A few questions about the voice, length, language and audience, then a scene-by-scene script for approval.
+- **Sets the stage.** It fills a test version of the product with realistic demo data, so every screen has a real history.
+- **Records the real app.** It drives a browser through each scene with natural mouse movement and typing, and checks its own takes.
+- **Adds the voice.** An AI narrator in the chosen language, or the person's own voice cut in later, with subtitles either way.
+- **Edits it together.** Scenes are timed to the narration, joined with smooth transitions, and finished with title cards and subtitles.
+
+Feedback works in plain words, like _"scene 4 is too fast"_ or _"say the product name as one word"_, and Claude Code redoes only that scene. The person asking spends about an hour across the day, approving the script and reviewing cuts.
 
 ## Outcome
 
-The full run, from **sourcing → demo world → script → recording → AI voiceover → final cut**, now takes **3–4 hours**. Sourcing scales with the job: 50+ companies for a demo, 3,000+ for a client's v0. A personalised demo plus video used to be a multi-day project. It's now something we do routinely for internal GTM outreach, which makes our own outbound much faster.
+A personalised demo with research, a working product and a narrated video used to be a multi-day project. Now it takes **3 to 4 hours**, and we do it routinely for our own GTM outreach, so a prospect can see their own world in the very first conversation. Once a personalised demo is cheap, it stops being something saved for late-stage deals. When something goes from days to hours, don't just do it faster. Ask where else it now fits.
+
+And because every deployment feeds back into the factory, each new client starts from sharper defaults than the last.

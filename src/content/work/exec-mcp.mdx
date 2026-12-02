@@ -1,13 +1,18 @@
 ---
-title: Letting executives ask their pipeline questions in plain English
-summary: A remote, read-only MCP server that lets leadership query live sales deployments from Claude, scoped by role.
-client: A private-equity operating team
-role: Engineer
+title: Pipeline visibility for executives, without another dashboard
+summary: Executives didn't have time to log into Signal every time they had a question, but they used AI assistants every day. So I brought Signal into the assistant they already had open.
+description: "Signal MCP brings live sales pipeline data into executives' own AI assistants: role-scoped, read-only, and matching the dashboard's numbers."
+client: A private-equity firm and its portfolio companies
+role: Sole engineer
 period: 'Nov 2026'
-stack: [MCP, OAuth 2.1 + PKCE, Supabase JWKS, TypeScript, Railway]
+stack: [MCP, OAuth 2.1 + PKCE, Supabase, TypeScript, Railway]
 metrics:
+  - value: '0'
+    label: new apps to learn. It lives in the assistant executives already use
+  - value: 'Any question'
+    label: in their own words, answered from the live pipeline
   - value: 'Read-only'
-    label: by design, with a full audit log
+    label: by design, with every question logged
 order: 3
 featured: true
 tone: ink
@@ -15,17 +20,29 @@ tone: ink
 
 ## The problem
 
-Leadership wanted answers like _"what's stuck in the pipeline at company X this week?"_ Each question turned into a dashboard request, and each dashboard was out of date by the time it shipped.
+<CaseLink slug="signal">Signal</CaseLink> has a dashboard, and the sales teams live in it. Executives don't. Fund partners and portfolio company leaders wanted to know how the pipeline was doing, but logging into one more app and clicking through charts every time they had a question wasn't going to happen. So they asked someone, waited, and often stayed a step behind.
+
+At the same time, every one of them was already using an AI assistant like Claude in their day-to-day work. That was the opening: instead of asking executives to come to Signal, bring Signal to the tool they already had open.
 
 ## What I built
 
-A remote MCP server that plugs the outreach deployments straight into Claude:
+A connector that plugs Signal into an executive's own AI assistant, built on MCP (the open standard assistants use to talk to outside tools). Once it's added, they can ask things like _"what's stuck in the pipeline this week?"_, _"how many qualified leads did we get this quarter?"_ or _"what's the story with this account?"_ and get answers from live data.
 
-- **Auth done properly.** OAuth 2.1 with PKCE, with tokens verified against the platform's identity provider. Users get exactly the deployments their role allows.
-- **Answers that match the client dashboard.** Metric tools reuse the dashboard's own query code, so an executive never sees a number that disagrees with what their team sees.
-- **Read-only and audited.** No writes, and every call is logged.
-- **Definitions travel with the data.** Each deployment exposes its own stage and qualification definitions, so the model doesn't apply one company's rules to another.
+- **The right people see the right data.** A fund partner sees every portfolio company, including ones added later. A company's leaders see only their own. Access is checked on every question, so removing someone takes effect immediately.
+- **The numbers match the dashboard.** The answers come from the same calculations the dashboard uses, so an executive never sees a figure that disagrees with what their team sees.
+- **Definitions travel with the data.** Each company defines its pipeline stages and what counts as a qualified lead differently. The connector gives the assistant those definitions too, so it doesn't apply one company's rules to another.
+- **Read-only, and every question is logged.** It can't change anything, and we can see exactly what was asked and answered. That made it an easy yes for security.
 
-## Why it matters
+## MCP is the new internal dashboard
 
-Internal dashboards are slowly giving way to conversational interfaces over trusted data. The work isn't the chat UI. It's scoping, definitions and making sure the numbers agree.
+The executives didn't need another dashboard. They needed their questions answered where they already work. A connector like this keeps them in the loop on the pipeline without asking them to change their habits, and it changes how they see the platform: Signal stops being a tool their sales team uses and becomes something they talk to.
+
+It also changes what gets asked. Every company has a graveyard of internal dashboards, each answering a question someone had six months ago. With a connector, people ask what they actually want to know that day, not what someone guessed they'd want to see.
+
+My bet: the next generation of internal tools will have less UI and more well-scoped, well-defined data access that any assistant can use.
+
+## Key takeaways
+
+- **Meet people where they already are.** Adoption is easiest when nobody has to open a new app.
+- **Trust comes before features.** Role-based access, matching numbers and read-only by default mattered more than any single question it could answer.
+- **Give the AI your definitions, not just your data.** Without them, it answers confidently and wrongly.

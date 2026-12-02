@@ -1,37 +1,54 @@
 ---
 title: Your AI problem is actually a state machine problem
-summary: 'AI is the feature. Plumbing is the product. The AI in Signal is a few hundred lines; the reason sales reps open it every morning is state, prioritisation, sync and trust.'
-description: "AI is the feature, plumbing is the product: why Signal's real work was state, prioritisation, CRM sync and trust, not prompts."
+summary: 'The most useful thing we did when building Signal came before any AI: mapping every state a lead can be in. That one diagram made everything after it simpler.'
+description: 'Why mapping the states of a sales process before building made Signal, an AI outreach engine, simpler to build and easier to trust.'
 date: 2026-11-20
 kind: opinion
-tags: [AI engineering, GTM, Adoption]
+tags: [AI engineering, State machines, Product]
 related: [signal]
 ---
 
-Every AI demo looks the same: a text box, a clever prompt, a great answer. <CaseLink slug="signal">Signal</CaseLink>, the GTM outreach engine I lead, looks nothing like that, and it's the reason sales reps went from reaching about 12 accounts a month to about 115.
+When people ask how Signal works, they expect the answer to be the AI. It isn't. <CaseLink slug="signal">Signal</CaseLink>, the GTM outreach engine I lead, took sales reps from reaching about 12 accounts a month to about 115, and the AI that writes its emails is a few hundred lines of code.
 
-The LLM calls are perhaps a few hundred lines of code. Here's where the rest of the work went.
+The most useful thing we did came before any of that code: we drew the states.
 
-## Prioritisation, not volume
+## Draw the map before you build
 
-The obvious ask was "find us more leads." But thousands of maybe-leads don't help a sales team. They bury it. The real work was ranking: an ICP score built from past wins, so every rep starts the day on the accounts most likely to convert. More volume only helped once it came with focus.
+A state is simply where something stands right now. A lead can be new, contacted, replied, interested, qualified, in a meeting, won or lost. It can also drop out along the way: the email bounced, they weren't interested, or they asked not to be contacted.
 
-## State
+Before building anything substantial, we mapped every state a lead can be in and every way it can move from one to the next. It took a few rounds to get right, but the result was a single diagram of the entire sales process, from first email to signed deal.
 
-Has this person been contacted? By whom, on which channel? Did they bounce, reply or say no? Get this wrong and your shiny AI emails the same CFO three times in a week. Signal's outreach state machine was rebuilt over five phases before I trusted it: deduplication, suppression and a lead-level rollup.
+That diagram became our shared mind map. Everyone, from engineers to sales leads, could point at the same picture and agree on what should happen next.
 
-## Sync
+## Why it makes everything simpler
 
-The CRM is the source of truth, whether you like it or not. Two-way sync with an enterprise CRM, plus an Outlook integration that detects sent mail, threads replies and catches bounces, was roughly ten times the work of any prompt.
+Once the states are clear, every feature becomes a question about the map:
 
-## Trust
+- **What should a rep do today?** Whatever moves their best leads forward. Signal ranks each rep's list by how well a company fits, where each conversation stands, and how interested the last reply sounded. Leads waiting on a reply come first; finished ones drop away.
+- **When should we follow up?** When a lead has sat in one state for too long.
+- **What goes into the CRM?** The moves between states, and why they happened.
+- **What is the AI allowed to do?** Only suggest moves the map allows.
 
-Reps adopted Signal quickly because it fits how they already work. Every draft can be edited before it goes out, and every automated action can be traced. Nobody has to trust a black box.
+Instead of building features one by one and wiring them together later, everything hangs off one model. New features slot into the map rather than fighting it.
+
+## Customers can read it too
+
+A state diagram isn't just an engineering tool. A sales leader can look at one and say "that's not how we work", which is far cheaper to hear before you build than after.
+
+It also shows you where the gaps are. When we mapped what happens after a lead is qualified, the diagram made it obvious where knowledge was being lost: in the handover from inside sales to the technical sales reps. That gap became the next phase of Signal.
+
+## Where the AI fits
+
+The AI writes the emails, reads the replies and debriefs reps after meetings. It never decides on its own what happens next.
+
+When a reply comes in, the AI sorts it into one of the outcomes on the map and scores how interested the person sounds. After a meeting, it can only suggest a next step the map allows from where the deal is now.
+
+**The AI proposes. The state decides.**
 
 ## So what?
 
-Pick the model last. Design the state first: what can happen to a lead, in what order, and who is allowed to make it happen. Then put the model in the few places where judgement or language really help.
+If you're building with AI, draw the states first: what can happen to a customer, in what order, and who is allowed to make it happen. Then add the model where judgement or language actually help.
 
 > A great prompt on a broken state machine is a confident mistake, at scale.
 
-AI is the feature. Plumbing is the product. The teams that win with AI over the next few years won't have the cleverest prompts. They'll have the most boring, reliable plumbing.
+AI is the feature. Plumbing is the product.
