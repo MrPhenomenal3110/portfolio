@@ -8,7 +8,7 @@ const ownHover = [
   '.link-underline',
   ':has(> .grow-line)',
   '.prose a',
-  '.workmap a',
+  '.dwg a',
   '.writing-row',
   '[data-cursor="dot"]',
   'button',

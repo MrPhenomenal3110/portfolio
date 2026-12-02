@@ -1,9 +1,9 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { Button } from '@ui-sdk/react/button'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
 import { Marquee, WorkCard, WritingRow } from '#/components/cards'
 import { CaseStudyPreview } from '#/components/CaseStudyPreview'
-import { WorkMap } from '#/components/WorkMap'
+import { MethodDrawing } from '#/components/MethodDrawing'
 import { SignalPreview } from '#/components/SignalPreview'
 import { listWork, listWriting } from '#/lib/content'
 import type { CompanyId } from '#/lib/site'
@@ -122,6 +122,14 @@ function Home() {
                 </Button>
                 <Button
                   className="btn btn-ghost"
+                  render={<a href={`mailto:${site.email}`} />}
+                >
+                  <span className="btn-face">
+                    Talk to me <Mail aria-hidden="true" className="size-4" />
+                  </span>
+                </Button>
+                <Button
+                  className="btn btn-ghost"
                   render={<Link to="/writing" />}
                 >
                   <span className="btn-face">Read my takes</span>
@@ -129,7 +137,7 @@ function Home() {
               </div>
             </div>
             <div className="hidden lg:block">
-              <WorkMap />
+              <MethodDrawing />
             </div>
           </div>
         </div>
