@@ -1,6 +1,7 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
 import { CaseLink } from '#/components/CaseStudyPreview'
+import { MdxLink } from '#/components/MdxLink'
 import { formatDate, getWriting, kindLabel, listWriting } from '#/lib/content'
 import { absolute, ogImage, seo } from '#/lib/seo'
 import { authorRef, breadcrumbs, jsonLd } from '#/lib/structured-data'
@@ -84,7 +85,7 @@ function Post() {
         </p>
         <hr className="my-12 border-0 border-t-2 border-ink" />
         <div className="prose prose-ps max-w-none">
-          <Body components={{ CaseLink }} />
+          <Body components={{ CaseLink, a: MdxLink }} />
         </div>
         <ul
           className="mt-14 flex list-none flex-wrap gap-2 p-0"

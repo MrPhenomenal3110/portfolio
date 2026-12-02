@@ -77,9 +77,9 @@ export function SignalPreview() {
         <Link
           to="/work/$slug"
           params={{ slug }}
-          className="group flex items-center justify-between bg-ink px-5 py-3 font-mono text-xs tracking-wider text-paper uppercase no-underline hover:bg-accent hover:text-[#111110]"
+          className="group flex items-center justify-between bg-ink px-5 pt-3 pb-4 font-mono text-xs tracking-wider text-paper uppercase no-underline hover:bg-accent hover:text-[#111110]"
         >
-          Read the case study
+          <span className="grow-line">Read the case study</span>
           <ArrowRight
             aria-hidden="true"
             className="size-4 transition group-hover:translate-x-1"

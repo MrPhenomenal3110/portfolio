@@ -1,6 +1,7 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
 import { CaseLink } from '#/components/CaseStudyPreview'
+import { MdxLink } from '#/components/MdxLink'
 import { WritingRow } from '#/components/cards'
 import { getWork, listWork, relatedWriting } from '#/lib/content'
 import { absolute, ogImage, seo } from '#/lib/seo'
@@ -124,7 +125,7 @@ function CaseStudy() {
 
       <div className="wrap py-16">
         <div className="prose prose-ps mx-auto max-w-3xl">
-          <Body components={{ CaseLink }} />
+          <Body components={{ CaseLink, a: MdxLink }} />
         </div>
       </div>
 
