@@ -6,6 +6,7 @@ const interactive =
 // Elements with a hover effect of their own: the ring steps aside and only the dot stays.
 const ownHover = [
   '.link-underline',
+  ':has(> .grow-line)',
   '.prose a',
   '.workmap a',
   '.writing-row',
