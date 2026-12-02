@@ -19,21 +19,36 @@ const movedPages: Array<[string, string]> = [
   ['/work/signal-for-deals', '/work/signal-deals'],
   ['/work/outreach-platform-factory', '/work/gtm-factory'],
   ['/work/executive-mcp-server', '/work/exec-mcp'],
-  ['/work/portfolio-monitoring-platform', '/work/portfolio-monitoring'],
+  ['/work/portfolio-monitoring-platform', '/work'],
+  ['/work/portfolio-monitoring', '/work'],
   ['/work/conversational-voice-research', '/work/voice-agent'],
-  ['/work/realtime-web-translation-sdk', '/work/translation-sdk'],
+  ['/work/realtime-web-translation-sdk', '/about'],
+  ['/work/translation-sdk', '/about'],
   ['/writing/the-model-is-not-the-hard-part', '/writing/state-machines'],
   ['/writing/forward-deployed-engineering', '/writing/forward-deployed'],
-  ['/writing/mcp-is-the-new-internal-dashboard', '/writing/mcp-dashboards'],
-  ['/writing/cheap-voice-is-expensive', '/writing/cheap-voice'],
-  ['/writing/the-email-it-doesnt-send', '/writing/guardrails'],
-  ['/writing/a-demo-for-every-prospect', '/writing/personalised-demos'],
+  ['/writing/mcp-is-the-new-internal-dashboard', '/work/exec-mcp'],
+  ['/writing/mcp-dashboards', '/work/exec-mcp'],
+  ['/writing/cheap-voice-is-expensive', '/work/voice-agent'],
+  ['/writing/cheap-voice', '/work/voice-agent'],
+  ['/writing/the-email-it-doesnt-send', '/work/signal-deals'],
+  ['/writing/guardrails', '/work/signal-deals'],
+  ['/writing/a-demo-for-every-prospect', '/work/gtm-factory'],
+  ['/writing/personalised-demos', '/work/gtm-factory'],
 ]
 
 const redirects = Object.fromEntries(
   movedPages.flatMap(([from, to]) => [
     [from, { redirect: { to, status: 301 as const } }],
-    [`${from}.md`, { redirect: { to: `${to}.md`, status: 301 as const } }],
+    [
+      `${from}.md`,
+      // /work has no Markdown copy; llms.txt is its Markdown index.
+      {
+        redirect: {
+          to: to === '/work' ? '/llms.txt' : `${to}.md`,
+          status: 301 as const,
+        },
+      },
+    ],
   ]),
 )
 
