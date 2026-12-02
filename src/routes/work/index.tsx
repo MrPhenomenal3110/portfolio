@@ -9,7 +9,7 @@ export const Route = createFileRoute('/work/')({
     ...seo({
       title: 'Work',
       description:
-        'Case studies by Prem Shah: production AI systems for GTM, private equity deal origination, voice agents and developer tooling.',
+        'Case studies by Prem Shah: production AI systems for GTM, private equity deal origination, executive pipeline visibility and voice agents.',
       path: '/work',
     }),
     scripts: [
@@ -33,12 +33,21 @@ function WorkIndex() {
         The <span className="serif-accent text-accent">work</span>.
       </h1>
       <p className="mt-8 max-w-2xl text-xl leading-relaxed text-ink-soft">
-        Production AI systems, full-stack products and developer tooling.
+        Production AI systems, built inside the way real teams already work.
       </p>
       <div className="mt-16 grid gap-6 md:grid-cols-2">
-        {work.map((w, i) => (
-          <WorkCard key={w.slug} work={w} index={i} />
-        ))}
+        {work.map((w, i) => {
+          // Signal is the flagship, so it gets the full row.
+          const flagship = w.slug === 'signal'
+          return (
+            <div
+              key={w.slug}
+              className={flagship ? 'md:col-span-2' : undefined}
+            >
+              <WorkCard work={w} index={i} size={flagship ? 'lg' : 'md'} />
+            </div>
+          )
+        })}
       </div>
     </section>
   )

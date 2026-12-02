@@ -12,7 +12,7 @@ export const Route = createFileRoute('/writing/')({
     const base = seo({
       title: 'Writing',
       description:
-        'Essays, opinions and notes by Prem Shah on building AI that gets adopted: forward deployed engineering, GTM automation, MCP and voice agents.',
+        'Essays and opinions by Prem Shah on building AI that gets adopted: forward deployed engineering, and why AI products are state machine problems.',
       path: '/writing',
     })
     return {
@@ -41,16 +41,15 @@ export const Route = createFileRoute('/writing/')({
 
 type Filter = 'all' | WritingKind
 
-const filters: Array<{ value: Filter; label: string }> = [
-  { value: 'all', label: 'All' },
-  ...(Object.keys(kindLabel) as Array<WritingKind>).map((k) => ({
-    value: k,
-    label: `${kindLabel[k]}s`,
-  })),
-]
-
 function WritingIndex() {
   const posts = listWriting()
+  // Only offer a tab for kinds that have posts, so an empty tab never shows.
+  const filters: Array<{ value: Filter; label: string }> = [
+    { value: 'all', label: 'All' },
+    ...(Object.keys(kindLabel) as Array<WritingKind>)
+      .filter((k) => posts.some((p) => p.kind === k))
+      .map((k) => ({ value: k, label: `${kindLabel[k]}s` })),
+  ]
   const [filter, setFilter] = useState<Filter>('all')
   const shown =
     filter === 'all' ? posts : posts.filter((p) => p.kind === filter)
@@ -62,8 +61,7 @@ function WritingIndex() {
         Takes &amp; <span className="serif-accent text-accent">notes</span>.
       </h1>
       <p className="mt-8 max-w-2xl text-xl leading-relaxed text-ink-soft">
-        Essays on building AI products, opinions on where tech is heading, and
-        short notes from the field.
+        Essays on building AI products, and opinions on where tech is heading.
       </p>
 
       <div className="mt-14 flex flex-wrap items-center justify-between gap-4">
