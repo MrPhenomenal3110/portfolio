@@ -214,7 +214,7 @@ function About() {
           <h2 className="kicker m-0">Experience</h2>
           <Timeline aria-label="Experience" className="experience mt-6">
             {experience.map((e) => (
-              <TimelineItem key={e.org}>
+              <TimelineItem key={e.org} id={`experience-${e.company}`}>
                 <TimelineMarker>
                   <img
                     src={companies[e.company].logo}

@@ -13,7 +13,7 @@ export const bio = [
   "I'm Prem Shah, a Forward Deployed Engineer at AiStudio, where I was engineering hire #3.",
   'I sit with enterprise and private-equity teams, find where AI actually helps, and build it into the tools they already use: their CRM, inbox and WhatsApp.',
   'I built and lead Signal, a GTM outreach engine that took sales reps from about 12 to about 115 accounts reached a month. It now runs, customised, at 5+ portfolio companies.',
-  'I also built Signal for Deals, a thesis-led deal-origination platform for a PE firm (working v1 in 4 days, now running on the firm’s own infrastructure); a demo factory that produces a personalised demo and narrated video in 3–4 hours; and a role-scoped MCP server for executives.',
+  'I also built Signal for Deals, a thesis-led deal-origination platform for a PE firm (working v1 in 4 days, now running on the firm’s own infrastructure); a demo factory that produces a personalised demo and narrated video in 3 to 4 hours; and a role-scoped MCP server for executives.',
 ]
 
 export const experience: Array<Role> = [
@@ -25,7 +25,7 @@ export const experience: Array<Role> = [
     time: 'Jun 2025 – Present',
     points: [
       'Engineering hire #3. I partner with enterprise customers to turn vague business problems into production AI systems, from discovery to deployment.',
-      'Built and lead product on an AI-powered GTM outreach system that started at one portfolio company and now runs, customised to each team, at 4–5 more in parallel. I mentor the engineers working on it.',
+      'Built and lead product on an AI-powered GTM outreach system that started at one portfolio company and now runs, customised to each team, at 4 to 5 more in parallel. I mentor the engineers working on it.',
       'Architected systems for CRM automation, financial document intelligence, conversational voice agents and autonomous research.',
       'Set the frontend architecture and engineering patterns used across multiple AiStudio products.',
     ],
@@ -43,13 +43,13 @@ export const experience: Array<Role> = [
   },
   {
     role: 'SDE Intern',
-    org: 'Bot9.ai / Dukaan',
+    org: 'Bot9.ai (Dukaan)',
     company: 'bot9',
     dateTime: '2024-07',
     time: 'Jul 2024 – Dec 2024',
     points: [
       'Redesigned the WebSocket architecture to fix a critical real-time sync issue affecting 100+ daily users.',
-      'Built real-time collaboration and notification features that cut database load by 5–8%, and shipped features used by 3,000+ daily active users.',
+      'Built real-time collaboration and notification features that cut database load by 5 to 8%, and shipped features used by 3,000+ daily active users.',
     ],
   },
   {

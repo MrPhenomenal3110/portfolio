@@ -30,7 +30,7 @@ export const companies = {
     logo: '/logos/scaler.png',
   },
   bot9: {
-    name: 'Bot9.ai / Dukaan',
+    name: 'Bot9.ai (Dukaan)',
     url: 'https://bot9.ai',
     logo: '/logos/bot9.svg',
   },

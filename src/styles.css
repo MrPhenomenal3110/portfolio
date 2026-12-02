@@ -768,6 +768,12 @@
 }
 
 @layer components {
+  [id^='experience-'] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@layer components {
   .grow-line {
     padding-bottom: 2px;
     background-image: linear-gradient(currentColor, currentColor);

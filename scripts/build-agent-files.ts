@@ -152,7 +152,7 @@ const llms = [
   '',
   `- Name: ${site.name}`,
   `- Role: ${site.role} at ${companies.aistudio.name} (${companies.aistudio.url}), engineering hire #3, since June 2025`,
-  `- Known for: Signal, a GTM outreach engine that took sales reps from ~12 to ~115 accounts reached a month, running at 5+ PE portfolio companies; Signal for Deals, thesis-led deal origination for a PE firm; a GTM factory producing personalised demos and videos in 3–4 hours`,
+  `- Known for: Signal, a GTM outreach engine that took sales reps from ~12 to ~115 accounts reached a month, running at 5+ PE portfolio companies; Signal for Deals, thesis-led deal origination for a PE firm; a GTM factory producing personalised demos and videos in 3 to 4 hours`,
   `- Focus: embedding AI into existing workflows (CRM, inbox, WhatsApp), GTM engineering, MCP servers, voice agents`,
   `- Website: ${siteUrl}`,
   `- LinkedIn: ${site.links.linkedin}`,
