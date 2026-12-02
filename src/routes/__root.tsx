@@ -11,6 +11,7 @@ import {
   ToastTitle,
 } from '@ui-sdk/react/toast'
 import { AgentBridge } from '#/components/AgentBridge'
+import { ConsoleHello } from '#/components/ConsoleHello'
 import { CursorFollower } from '#/components/CursorFollower'
 import { Footer } from '#/components/Footer'
 import { Header } from '#/components/Header'
@@ -85,6 +86,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         </ToastRegion>
         <AgentBridge />
         <CursorFollower />
+        <ConsoleHello />
         <Scripts />
       </body>
     </html>
@@ -94,16 +96,36 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 function NotFound() {
   return (
     <section className="wrap py-32">
-      <p className="kicker">404</p>
-      <h1 className="display mt-4 text-[clamp(3rem,10vw,8rem)]">
-        Nothing <span className="serif-accent text-accent">here</span>.
+      <p className="kicker">404 · Unmapped state</p>
+      <h1 className="display mt-4 max-w-4xl text-[clamp(3rem,9vw,7.5rem)]">
+        This page is in a state I{' '}
+        <span className="serif-accent text-accent">didn’t map</span>.
       </h1>
-      <Link
-        to="/"
-        className="link-underline mt-8 inline-block font-mono text-sm"
-      >
-        ← Back home
-      </Link>
+      <p className="mt-8 max-w-xl text-xl leading-relaxed text-ink-soft">
+        Every state should have a next step. I{' '}
+        <Link
+          to="/writing/$slug"
+          params={{ slug: 'state-machines' }}
+          className="link-underline"
+        >
+          wrote a whole essay about it
+        </Link>
+        . Here are yours:
+      </p>
+      <pre className="mt-6 inline-block border-2 border-ink bg-card px-4 py-3 font-mono text-sm">
+        {`current_state: "unknown"\nnext: home | work | writing`}
+      </pre>
+      <div className="mt-8 flex flex-wrap gap-6 font-mono text-sm uppercase">
+        <Link to="/" className="link-underline">
+          ← Home
+        </Link>
+        <Link to="/work" className="link-underline">
+          Work
+        </Link>
+        <Link to="/writing" className="link-underline">
+          Writing
+        </Link>
+      </div>
     </section>
   )
 }
