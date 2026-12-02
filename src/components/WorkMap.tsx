@@ -26,7 +26,7 @@ const nodes: Array<Node> = [
     icon: Database,
     built:
       'Lead scoring and two-way CRM sync, so reps start each day on the best accounts.',
-    slug: 'ai-gtm-outreach-platform',
+    slug: 'signal',
   },
   {
     id: 'inbox',
@@ -34,7 +34,7 @@ const nodes: Array<Node> = [
     icon: Mail,
     built:
       'AI drafts in the rep’s own Outlook, plus reply analysis that spots interest and bounces.',
-    slug: 'ai-gtm-outreach-platform',
+    slug: 'signal',
   },
   {
     id: 'whatsapp',
@@ -42,15 +42,15 @@ const nodes: Array<Node> = [
     icon: MessageCircle,
     built:
       'An AI that interviews reps after each meeting by voice note and writes the CRM notes.',
-    slug: 'ai-gtm-outreach-platform',
+    slug: 'signal',
   },
   {
     id: 'claude',
     tool: 'Claude',
     icon: AnthropicIcon,
     built:
-      'Claude Code skills that turn a prospect’s name into a sourced list, a branded demo and a narrated video in 3–4 hours.',
-    slug: 'outreach-platform-factory',
+      'Claude Code skills that turn a prospect’s name into a sourced list, a branded demo and a narrated video in 3 to 4 hours.',
+    slug: 'gtm-factory',
   },
   {
     id: 'voice',
@@ -58,7 +58,7 @@ const nodes: Array<Node> = [
     icon: Mic,
     built:
       'A voice agent that runs survey interviews, after testing four voice stacks head to head.',
-    slug: 'conversational-voice-research',
+    slug: 'voice-agent',
   },
   {
     id: 'deals',
@@ -66,7 +66,7 @@ const nodes: Array<Node> = [
     icon: FileSpreadsheet,
     built:
       'Thesis spreadsheets turned into ranked deal pipelines for a PE firm, live in 4 days.',
-    slug: 'signal-for-deals',
+    slug: 'signal-deals',
   },
 ]
 

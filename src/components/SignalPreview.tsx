@@ -6,7 +6,7 @@ import {
 } from '@ui-sdk/react/hover-card'
 import { ArrowRight, Mail, PenLine, Target } from 'lucide-react'
 
-const slug = 'ai-gtm-outreach-platform'
+const slug = 'signal'
 
 const features = [
   { icon: Target, text: 'Ranks every lead with an ICP score' },

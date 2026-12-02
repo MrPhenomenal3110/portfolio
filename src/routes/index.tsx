@@ -20,22 +20,22 @@ const aistudioWins = [
     value: '10×',
     label:
       'more accounts reached by every sales rep using Signal, the GTM outreach engine on steroids I built',
-    slug: 'ai-gtm-outreach-platform',
+    slug: 'signal',
   },
   {
     value: '5+',
     label: 'portfolio companies running Signal in parallel',
-    slug: 'ai-gtm-outreach-platform',
+    slug: 'signal',
   },
   {
     value: '4 days',
     label: 'from fork to a working deal-origination platform',
-    slug: 'signal-for-deals',
+    slug: 'signal-deals',
   },
   {
-    value: '3–4 hrs',
+    value: '3-4 hrs',
     label: 'from prospect name to a personalised demo + video',
-    slug: 'outreach-platform-factory',
+    slug: 'gtm-factory',
   },
 ]
 
