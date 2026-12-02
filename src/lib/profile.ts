@@ -13,7 +13,7 @@ export const bio = [
   "I'm Prem Shah, a Forward Deployed Engineer at AiStudio, where I was engineering hire #3.",
   'I sit with enterprise and private-equity teams, find where AI actually helps, and build it into the tools they already use: their CRM, inbox and WhatsApp.',
   'I built and lead Signal, a GTM outreach engine that took sales reps from about 12 to about 115 accounts reached a month. It now runs, customised, at 5+ portfolio companies.',
-  'I also built Signal for Deals, a thesis-led deal-origination platform for a PE firm (working v1 in 4 days, now running on the firm’s own infrastructure); a demo factory that produces a personalised demo and narrated video in 3 to 4 hours; and a role-scoped MCP server for executives.',
+  'I also built Signal for Deals, a thesis-led deal-origination platform for a PE firm (working v1 in 4 days, now running on the firm’s own infrastructure); a GTM factory that turns a prospect’s name into research, a branded demo and a narrated video in 3 to 4 hours; and an MCP connector that gives executives live pipeline answers inside their own AI assistant.',
 ]
 
 export const experience: Array<Role> = [
@@ -24,9 +24,11 @@ export const experience: Array<Role> = [
     dateTime: '2025-06',
     time: 'Jun 2025 – Present',
     points: [
-      'Engineering hire #3. I partner with enterprise customers to turn vague business problems into production AI systems, from discovery to deployment.',
-      'Built and lead product on an AI-powered GTM outreach system that started at one portfolio company and now runs, customised to each team, at 4 to 5 more in parallel. I mentor the engineers working on it.',
-      'Architected systems for CRM automation, financial document intelligence, conversational voice agents and autonomous research.',
+      'Engineering hire #3, working closely with the co-founders. I sit with enterprise and private-equity teams and turn vague briefs into production AI systems, from discovery to deployment.',
+      'Built and lead Signal, an AI GTM outreach engine that took sales reps from about 12 to about 115 accounts reached a month. It started at one portfolio company and now runs, customised, at 4 to 5 more. I mentor the engineers working on it.',
+      'Built Signal for Deals for a PE firm’s deal team: a working v1 in 4 days, now running on the firm’s own infrastructure.',
+      'Built the GTM factory, Claude Code skills that carry each deployment’s learnings forward and turn a prospect’s name into research, a branded demo and a narrated video in 3 to 4 hours.',
+      'Built a read-only, role-scoped MCP connector that lets executives ask about the live pipeline from their own AI assistant, and a voice agent for survey interviews after testing four voice platforms.',
       'Set the frontend architecture and engineering patterns used across multiple AiStudio products.',
     ],
   },
@@ -74,10 +76,13 @@ export const skills = [
     group: 'AI',
     items: [
       'Claude API',
+      'Claude Code',
+      'Agent skills',
       'OpenAI',
       'Vercel AI SDK',
       'LangChain',
       'MCP',
+      'ElevenLabs',
       'Voice agents',
     ],
   },

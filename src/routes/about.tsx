@@ -55,9 +55,9 @@ function About() {
             </h1>
           </div>
           <p className="m-0 text-xl leading-relaxed">
-            I’m a forward deployed engineer. I sit with operators, find the part
-            of their problem software can actually fix, and ship it into the
-            tools they already use.
+            I’m a forward deployed engineer. I sit with operators, turn a vague
+            brief into the real problem, and ship AI into the tools they already
+            use, on their own infrastructure when their data needs it.
           </p>
         </div>
       </section>
@@ -68,15 +68,17 @@ function About() {
             <div className="space-y-4 p-6 sm:p-8">
               <h2 className="kicker m-0">What I build</h2>
               <p className="m-0 text-lg leading-relaxed">
-                AI outreach systems, executive-facing MCP servers,
-                portfolio-monitoring tools, voice agents and research pipelines
-                for enterprise and private-equity teams.
+                Whatever a team needs to get its work done faster, built into
+                the tools they already use. So far that has meant sales, private
+                equity deals, executive reporting and voice research. The domain
+                changes; the method doesn’t.
               </p>
               <h2 className="kicker m-0 pt-2">What I care about</h2>
               <p className="m-0 text-lg leading-relaxed">
                 The unglamorous parts that decide whether AI gets adopted:
-                state, CRM sync, guardrails and trust. And turning one-off
-                builds into repeatable playbooks.
+                mapping the states, fitting into existing tools, guardrails and
+                data compliance. And carrying what each deployment teaches us
+                into the next one.
               </p>
             </div>
 
