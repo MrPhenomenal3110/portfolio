@@ -68,10 +68,11 @@ function About() {
             <div className="space-y-4 p-6 sm:p-8">
               <h2 className="kicker m-0">What I build</h2>
               <p className="m-0 text-lg leading-relaxed">
-                Whatever a team needs to get its work done faster, built into
-                the tools they already use. So far that has meant sales, private
-                equity deals, executive reporting and voice research. The domain
-                changes; the method doesn’t.
+                Production AI that takes the slow, manual work off a team’s
+                plate, built around how they already work, wherever the problem
+                lives. So far that has meant sales, private equity deals,
+                executive reporting and voice research. The domain changes; the
+                method doesn’t.
               </p>
               <h2 className="kicker m-0 pt-2">What I care about</h2>
               <p className="m-0 text-lg leading-relaxed">
