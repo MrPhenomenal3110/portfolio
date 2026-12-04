@@ -197,6 +197,7 @@ function Home() {
               <li key={w.label} className="bg-ink">
                 <CaseStudyPreview
                   slug={w.slug}
+                  onInk
                   className="group flex h-full flex-col items-center gap-2 px-4 py-6 text-center no-underline sm:px-6"
                 >
                   <span className="display text-[clamp(2.75rem,5vw,4.25rem)] text-accent">

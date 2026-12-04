@@ -522,6 +522,12 @@
     box-shadow: 0 0 0 var(--ink);
     transform: translateY(10px) scale(0.92) rotate(-1.5deg);
   }
+  .preview-card-on-ink {
+    box-shadow: 8px 8px 0 var(--paper);
+  }
+  .preview-card-on-ink:is([data-starting-style], [data-ending-style]) {
+    box-shadow: 0 0 0 var(--paper);
+  }
   .preview-card[data-side='bottom']:is(
       [data-starting-style],
       [data-ending-style]

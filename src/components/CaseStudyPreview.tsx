@@ -18,11 +18,14 @@ const toneClass: Record<NonNullable<WorkMeta['tone']>, string> = {
 export function CaseStudyPreview({
   slug,
   side = 'right',
+  onInk = false,
   className,
   children,
 }: {
   slug: string
   side?: 'top' | 'right' | 'bottom' | 'left'
+  /** The trigger sits on an ink band, so the card's frame and shadow switch to the paper colour to stand out. */
+  onInk?: boolean
   className?: string
   children: ReactNode
 }) {
@@ -41,7 +44,7 @@ export function CaseStudyPreview({
         side={side}
         sideOffset={14}
         collisionPadding={16}
-        className="preview-card not-prose max-h-none w-[min(24rem,calc(100vw-2rem))] max-w-none overflow-hidden border-2 border-edge bg-card p-0 text-ink"
+        className={`preview-card not-prose max-h-none w-[min(24rem,calc(100vw-2rem))] max-w-none overflow-hidden border-2 bg-card p-0 text-ink ${onInk ? 'preview-card-on-ink border-paper' : 'border-edge'}`}
       >
         <div className={`px-5 pt-4 pb-4 ${toneClass[work.tone ?? 'ink']}`}>
           <div className="flex items-center justify-between gap-3 font-mono text-[0.7rem] tracking-wider uppercase">
