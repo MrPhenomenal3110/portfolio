@@ -701,6 +701,33 @@
 }
 
 @layer components {
+  /* The lime fill fades on its own layer: fading background-color repaints the whole band every frame, and Chrome sometimes drops one of those frames. */
+  .next-band {
+    position: relative;
+    isolation: isolate;
+  }
+  .next-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--lime);
+    opacity: 0;
+    transition: opacity 150ms;
+    will-change: opacity;
+  }
+  .next-band,
+  .next-band .kicker {
+    transition: color 150ms;
+  }
+  .next-band:is(:hover, :focus-visible)::before {
+    opacity: 1;
+  }
+  .next-band:is(:hover, :focus-visible),
+  .next-band:is(:hover, :focus-visible) .kicker {
+    color: #111110;
+  }
+
   .grow-line {
     padding-bottom: 2px;
     background-image: linear-gradient(currentColor, currentColor);

@@ -146,12 +146,10 @@ function CaseStudy() {
         <Link
           to="/work/$slug"
           params={{ slug: next.slug }}
-          className="group block border-y-2 border-ink no-underline transition hover:bg-lime hover:text-[#111110]"
+          className="next-band block border-y-2 border-ink no-underline"
         >
           <div className="wrap py-12">
-            <p className="kicker group-hover:text-[#111110]">
-              Next case study →
-            </p>
+            <p className="kicker">Next case study →</p>
             <p className="display mt-3 text-[clamp(2rem,5vw,4rem)]">
               {next.title}
             </p>
